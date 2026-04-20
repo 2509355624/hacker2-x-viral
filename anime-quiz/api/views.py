@@ -16,13 +16,13 @@ MAX_FILE_SIZE = 5 * 1024 * 1024
 
 
 def determine_level(total_score: int) -> str:
-    if total_score <= 30:
+    if total_score <= 40:
         return "麻瓜"
-    elif total_score <= 50:
-        return "入门见习生"
     elif total_score <= 65:
+        return "入门见习生"
+    elif total_score <= 90:
         return "中级觉醒者"
-    elif total_score <= 80:
+    elif total_score <= 115:
         return "高阶术士"
     else:
         return "次元大祭司"
