@@ -1,0 +1,204 @@
+# -*- coding: utf-8 -*-
+import json
+import re
+from django.views.decorators.http import require_http_methods
+from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
+
+from .ai_service import call_ai, AIServiceError
+from .prompt_builder import build_avatar_messages, build_quiz_messages, AVATAR_SYSTEM_PROMPT
+from .characters_data import CHARACTERS_DATA
+from .tos_service import upload_avatar_to_tos, delete_avatar_from_tos, TosServiceError
+
+
+ALLOWED_EXTENSIONS = {'jpg', 'jpeg', 'png', 'webp', 'gif'}
+MAX_FILE_SIZE = 5 * 1024 * 1024
+
+
+def determine_level(total_score: int) -> str:
+    if total_score <= 30:
+        return "麻瓜"
+    elif total_score <= 50:
+        return "入门见习生"
+    elif total_score <= 65:
+        return "中级觉醒者"
+    elif total_score <= 80:
+        return "高阶术士"
+    else:
+        return "次元大祭司"
+
+
+def select_candidate_characters(user_dimension_vector: list) -> list:
+    normalized = [v / 3 for v in user_dimension_vector]
+
+    def calc_distance(char: dict) -> float:
+        return sum((cv - nv) ** 2 for cv, nv in zip(char['vector'], normalized)) ** 0.5
+
+    scored = [{'char': c, 'distance': calc_distance(c)} for c in CHARACTERS_DATA]
+    scored.sort(key=lambda x: x['distance'])
+
+    return [
+        {
+            'id': item['char']['id'],
+            'name': item['char']['name'],
+            'source': item['char']['source'],
+            'rarity': item['char']['rarity'],
+            'tags': item['char']['tags'],
+            'description': item['char']['description']
+        }
+        for item in scored[:5]
+    ]
+
+
+def parse_quiz_answers(answers: list) -> dict:
+    dimensions = {'D1': 0, 'D2': 0, 'D3': 0, 'D4': 0, 'D5': 0}
+    dimension_counts = {'D1': 0, 'D2': 0, 'D3': 0, 'D4': 0, 'D5': 0}
+
+    for answer in answers:
+        dim = answer.get('dimension')
+        score = answer.get('score', 0)
+        if dim in dimensions:
+            dimensions[dim] += score
+            dimension_counts[dim] += 1
+
+    quiz_score = sum(dimensions.values())
+
+    quiz_details_lines = []
+    for answer in answers:
+        quiz_details_lines.append(
+            f"Q{answer['question_id']}: {answer['question_text']} → {answer['selected_option']} (+{answer['score']}分)"
+        )
+    quiz_details = "\n".join(quiz_details_lines)
+
+    return {
+        'dimensions': dimensions,
+        'dimension_counts': dimension_counts,
+        'quiz_score': quiz_score,
+        'quiz_details': quiz_details
+    }
+
+
+@csrf_exempt
+@require_http_methods(["POST"])
+def analyze_avatar(request):
+    try:
+        avatar_file = request.FILES.get('avatar')
+        nickname = request.POST.get('nickname', '').strip()
+
+        if not avatar_file:
+            return JsonResponse({'success': False, 'error': '请上传头像'}, status=400)
+
+        if not nickname or len(nickname) < 2 or len(nickname) > 20:
+            return JsonResponse({'success': False, 'error': '昵称长度需在2-20字符之间'}, status=400)
+
+        file_ext = avatar_file.name.split('.')[-1].lower() if '.' in avatar_file.name else 'jpg'
+        if file_ext not in ALLOWED_EXTENSIONS:
+            return JsonResponse({'success': False, 'error': '只支持jpg/png/webp/gif格式'}, status=400)
+
+        if avatar_file.size > MAX_FILE_SIZE:
+            return JsonResponse({'success': False, 'error': '头像大小不能超过5MB'}, status=400)
+
+        object_key = None
+        try:
+            pre_signed_url, object_key = upload_avatar_to_tos(avatar_file.read(), file_ext)
+
+            messages = build_avatar_messages(pre_signed_url, nickname)
+            messages.insert(0, {"role": "system", "content": AVATAR_SYSTEM_PROMPT})
+
+            ai_response = call_ai(messages)
+
+            json_match = re.search(r'\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}', ai_response, re.DOTALL)
+            if not json_match:
+                return JsonResponse({'success': False, 'error': 'AI返回格式错误'}, status=500)
+
+            result = json.loads(json_match.group())
+
+            return JsonResponse({
+                'success': True,
+                'data': {
+                    'avatar_score': result.get('avatar_score', 0),
+                    'nickname_score': result.get('nickname_score', 0),
+                    'total_base_score': result.get('total_base_score', 0),
+                    'avatar_analysis': result.get('avatar_analysis', ''),
+                    'nickname_analysis': result.get('nickname_analysis', '')
+                }
+            })
+        finally:
+            if object_key:
+                delete_avatar_from_tos(object_key)
+
+    except TosServiceError as e:
+        return JsonResponse({'success': False, 'error': f'头像上传失败：{str(e)}'}, status=500)
+    except AIServiceError as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=500)
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': f'服务器错误：{str(e)}'}, status=500)
+
+
+@csrf_exempt
+@require_http_methods(["POST"])
+def analyze_quiz(request):
+    try:
+        data = json.loads(request.body)
+        nickname = data.get('nickname', '').strip()
+        base_score = int(data.get('base_score', 0))
+        avatar_analysis = data.get('avatar_analysis', '')
+        nickname_analysis = data.get('nickname_analysis', '')
+        answers = data.get('answers', [])
+
+        if not nickname or not answers:
+            return JsonResponse({'success': False, 'error': '参数缺失'}, status=400)
+
+        parsed = parse_quiz_answers(answers)
+        quiz_score = parsed['quiz_score']
+        dimensions = parsed['dimensions']
+        quiz_details = parsed['quiz_details']
+
+        total_score = base_score + quiz_score
+        level = determine_level(total_score)
+
+        user_vector = [dimensions['D1'], dimensions['D2'], dimensions['D3'], dimensions['D4'], dimensions['D5']]
+        candidate_characters = select_candidate_characters(user_vector)
+
+        context_dict = {
+            'nickname': nickname,
+            'base_score': base_score,
+            'quiz_score': quiz_score,
+            'total_score': total_score,
+            'level': level,
+            'dimensions': dimensions,
+            'quiz_details': quiz_details,
+            'avatar_analysis': avatar_analysis,
+            'nickname_analysis': nickname_analysis,
+            'candidate_characters': candidate_characters
+        }
+
+        messages = build_quiz_messages(context_dict)
+
+        ai_response = call_ai(messages)
+
+        json_match = re.search(r'\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}', ai_response, re.DOTALL)
+        if not json_match:
+            return JsonResponse({'success': False, 'error': 'AI返回格式错误'}, status=500)
+
+        result = json.loads(json_match.group())
+
+        return JsonResponse({
+            'success': True,
+            'data': {
+                'selected_character_id': result.get('selected_character_id', 'char_01'),
+                'resonance_title': result.get('resonance_title', ''),
+                'overall_comment': result.get('overall_comment', ''),
+                'dimension_comments': result.get('dimension_comments', {}),
+                'resonance_reason': result.get('resonance_reason', ''),
+                'level': result.get('level', level),
+                'total_score': result.get('total_score', total_score),
+                'quiz_score': quiz_score,
+                'dimensions': dimensions
+            }
+        })
+
+    except AIServiceError as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=500)
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': f'服务器错误：{str(e)}'}, status=500)

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>识界测定 · 角色共鸣计划</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 28px;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #9b59b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        .header p {
+            color: #a0a0a0;
+            font-size: 14px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .step {
+            display: none;
+        }
+        .step.active {
+            display: block;
+        }
+        .avatar-upload {
+            text-align: center;
+        }
+        .avatar-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 3px dashed rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .avatar-preview:hover {
+            border-color: #4d96ff;
+            transform: scale(1.05);
+        }
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .avatar-preview .placeholder {
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        input[type="file"] {
+            display: none;
+        }
+        .nickname-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .nickname-input:focus {
+            border-color: #4d96ff;
+        }
+        .nickname-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4d96ff, #9b59b6);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(77, 150, 255, 0.3);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .quiz-container {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 5px;
+        }
+        .quiz-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        .quiz-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+        .question-title {
+            font-size: 14px;
+            color: #a0a0a0;
+            margin-bottom: 10px;
+        }
+        .question-text {
+            font-size: 15px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .option {
+            display: block;
+            width: 100%;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        .option:hover {
+            border-color: #4d96ff;
+            background: rgba(77, 150, 255, 0.1);
+        }
+        .option.selected {
+            border-color: #4d96ff;
+            background: rgba(77, 150, 255, 0.2);
+        }
+        .result-card {
+            text-align: center;
+            padding: 20px;
+        }
+        .character-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border: 4px solid;
+        }
+        .character-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .character-source {
+            color: #a0a0a0;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .resonance-title {
+            display: inline-block;
+            padding: 5px 15px;
+            background: linear-gradient(135deg, #4d96ff, #9b59b6);
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .dimension-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .dimension-item {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        .dimension-label {
+            font-size: 12px;
+            color: #a0a0a0;
+        }
+        .dimension-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #4d96ff;
+        }
+        .overall-comment {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            text-align: left;
+            font-size: 14px;
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            margin-top: 10px;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #4d96ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .score-display {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd93d, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>识界测定 · 角色共鸣计划</h1>
+            <p>发现你的次元灵魂伴侣</p>
+        </div>
+
+        <div class="card">
+            <div id="step1" class="step active">
+                <div class="avatar-upload">
+                    <div class="avatar-preview" id="avatarPreview" onclick="document.getElementById('avatarInput').click()">
+                        <span class="placeholder">+</span>
+                    </div>
+                    <input type="file" id="avatarInput" accept="image/*">
+                    <input type="text" class="nickname-input" id="nicknameInput" placeholder="输入你的昵称" maxlength="20">
+                    <button class="btn btn-primary" id="startBtn" onclick="startQuiz()">开始测定</button>
+                </div>
+            </div>
+
+            <div id="step2" class="step">
+                <div class="quiz-container" id="quizContainer"></div>
+                <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()" disabled>提交答案</button>
+            </div>
+
+            <div id="step3" class="step">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>正在分析你的次元波纹...</p>
+                </div>
+            </div>
+
+            <div id="step4" class="step">
+                <div class="result-card" id="resultCard"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            API_AVATAR_URL: '/api/analyze-avatar/',
+            API_QUIZ_URL: '/api/analyze-quiz/',
+            STATIC_URL: '/static/'
+        };
+
+        const QUESTIONS = [
+            { id: 1, text: "朋友向你抱怨工作上的烦心事，你会？", options: [
+                { text: "立刻放下手头的事，认真倾听并安慰", score: 4, dimension: "D4" },
+                { text: "边听边给建议，效率优先", score: 3, dimension: "D4" },
+                { text: "听听看，但不太在意", score: 2, dimension: "D4" },
+                { text: "觉得太负能量，想转移话题", score: 1, dimension: "D4" }
+            ]},
+            { id: 2, text: "看到一个很有挑战性的谜题，你会？", options: [
+                { text: "立刻投入研究，废寝忘食也要解开", score: 4, dimension: "D2" },
+                { text: "先思考一下，找不到思路就放弃", score: 3, dimension: "D2" },
+                { text: "觉得浪费时间，直接看答案", score: 2, dimension: "D2" },
+                { text: "完全提不起兴趣", score: 1, dimension: "D2" }
+            ]},
+            { id: 3, text: "你获得了一笔意外的收入，你会？", options: [
+                { text: "全存起来或投资，为了未来做准备", score: 4, dimension: "D1" },
+                { text: "买一直想要但舍不得买的东西", score: 3, dimension: "D1" },
+                { text: "请朋友吃饭庆祝", score: 2, dimension: "D1" },
+                { text: "来一场说走就走的旅行", score: 1, dimension: "D1" }
+            ]},
+            { id: 4, text: "看到一部让你很感动的作品，你会？", options: [
+                { text: "沉浸在情绪中久久不能自拔", score: 4, dimension: "D3" },
+                { text: "会感动但很快恢复平静", score: 3, dimension: "D3" },
+                { text: "理性分析剧情的优缺点", score: 2, dimension: "D3" },
+                { text: "完全不会被打动", score: 1, dimension: "D3" }
+            ]},
+            { id: 5, text: "你需要为一个项目提出创意方案，你会？", options: [
+                { text: "天马行空地发散思维，再收敛筛选", score: 4, dimension: "D5" },
+                { text: "参考已有的优秀案例进行改良", score: 3, dimension: "D5" },
+                { text: "等待他人提出想法再补充", score: 2, dimension: "D5" },
+                { text: "按照既定模板填充内容", score: 1, dimension: "D5" }
+            ]},
+            { id: 6, text: "在团队讨论中，你的角色通常是？", options: [
+                { text: "领导者和决策者，推动进程", score: 4, dimension: "D4" },
+                { text: "积极的参与者和执行者", score: 3, dimension: "D4" },
+                { text: "提供关键想法的智囊", score: 2, dimension: "D4" },
+                { text: "安静的旁听者", score: 1, dimension: "D4" }
+            ]},
+            { id: 7, text: "学习一项新技能时，你更喜欢？", options: [
+                { text: "系统学习理论，再动手实践", score: 4, dimension: "D2" },
+                { text: "边做边学，在实践中摸索", score: 3, dimension: "D2" },
+                { text: "看视频教程，跟着步骤操作", score: 2, dimension: "D2" },
+                { text: "直接找人请教，少走弯路", score: 1, dimension: "D2" }
+            ]},
+            { id: 8, text: "你现在的情绪状态是？", options: [
+                { text: "内心充实而平静", score: 4, dimension: "D3" },
+                { text: "偶尔感到焦虑但总体积极", score: 3, dimension: "D3" },
+                { text: "时常感到孤独或空虚", score: 2, dimension: "D3" },
+                { text: "经常感到情绪低落", score: 1, dimension: "D3" }
+            ]},
+            { id: 9, text: "面对一个看似不可能完成的任务，你会？", options: [
+                { text: "制定详细计划，一步一步攻克", score: 4, dimension: "D1" },
+                { text: "先尝试，失败了再说", score: 3, dimension: "D1" },
+                { text: "想办法找到更简单的替代方案", score: 2, dimension: "D1" },
+                { text: "直接放弃或推给他人", score: 1, dimension: "D1" }
+            ]},
+            { id: 10, text: "你更喜欢什么样的故事？", options: [
+                { text: "充满想象力和世界观的科幻/奇幻", score: 4, dimension: "D5" },
+                { text: "反映社会现实的作品", score: 3, dimension: "D5" },
+                { text: "轻松搞笑的日常故事", score: 2, dimension: "D5" },
+                { text: "纪实类的作品", score: 1, dimension: "D5" }
+            ]},
+            { id: 11, text: "你通常如何度过周末？", options: [
+                { text: "学习和自我提升", score: 4, dimension: "D1" },
+                { text: "发展兴趣爱好", score: 3, dimension: "D1" },
+                { text: "社交和娱乐", score: 2, dimension: "D1" },
+                { text: "休息和发呆", score: 1, dimension: "D1" }
+            ]},
+            { id: 12, text: "当别人夸奖你时，你会？", options: [
+                { text: "开心但保持谦逊", score: 4, dimension: "D3" },
+                { text: "有点不好意思但暗暗高兴", score: 3, dimension: "D3" },
+                { text: "怀疑对方是否在讽刺", score: 2, dimension: "D3" },
+                { text: "完全不知道如何回应", score: 1, dimension: "D3" }
+            ]},
+            { id: 13, text: "你更看重产品的什么特性？", options: [
+                { text: "创新功能和独特设计", score: 4, dimension: "D5" },
+                { text: "实用性和性价比", score: 3, dimension: "D5" },
+                { text: "品牌和口碑", score: 2, dimension: "D5" },
+                { text: "外观和颜值", score: 1, dimension: "D5" }
+            ]},
+            { id: 14, text: "面对选择困难时，你会？", options: [
+                { text: "列出利弊表，仔细分析", score: 4, dimension: "D2" },
+                { text: "相信直觉，选择最吸引你的", score: 3, dimension: "D2" },
+                { text: "向有经验的人请教", score: 2, dimension: "D2" },
+                { text: "抛硬币决定", score: 1, dimension: "D2" }
+            ]},
+            { id: 15, text: "你认为人生最重要的是？", options: [
+                { text: "实现自我价值和理想", score: 4, dimension: "D1" },
+                { text: "拥有珍贵的人际关系", score: 3, dimension: "D1" },
+                { text: "活得开心快乐", score: 2, dimension: "D1" },
+                { text: "平静安稳地过一生", score: 1, dimension: "D1" }
+            ]}
+        ];
+
+        let avatarFile = null;
+        let avatarBase64 = null;
+        let nickname = '';
+        let baseScoreData = null;
+        let userAnswers = [];
+
+        document.getElementById('avatarInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                avatarFile = file;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    document.getElementById('avatarPreview').innerHTML = 
+                        '<img src="' + ev.target.result + '" alt="avatar">';
+                    avatarBase64 = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('nicknameInput').addEventListener('input', function(e) {
+            nickname = e.target.value.trim();
+            updateStartButton();
+        });
+
+        function updateStartButton() {
+            const btn = document.getElementById('startBtn');
+            btn.disabled = !avatarFile || nickname.length < 2;
+        }
+
+        async function startQuiz() {
+            if (!avatarFile || nickname.length < 2) return;
+
+            showStep(2);
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = QUESTIONS.map(q => `
+                <div class="question" id="question-${q.id}">
+                    <div class="question-title">第${q.id}题</div>
+                    <div class="question-text">${q.text}</div>
+                    ${q.options.map((opt, idx) => `
+                        <button class="option" onclick="selectOption(${q.id}, ${idx}, this)">
+                            ${opt.text}
+                        </button>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function selectOption(questionId, optionIndex, element) {
+            const question = QUESTIONS.find(q => q.id === questionId);
+            const questionEl = document.getElementById(`question-${questionId}`);
+            
+            questionEl.querySelectorAll('.option').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+
+            const option = question.options[optionIndex];
+            
+            const existingIndex = userAnswers.findIndex(a => a.question_id === questionId);
+            if (existingIndex >= 0) {
+                userAnswers[existingIndex] = {
+                    question_id: questionId,
+                    question_text: question.text,
+                    selected_option: option.text,
+                    score: option.score,
+                    dimension: option.dimension
+                };
+            } else {
+                userAnswers.push({
+                    question_id: questionId,
+                    question_text: question.text,
+                    selected_option: option.text,
+                    score: option.score,
+                    dimension: option.dimension
+                });
+            }
+
+            updateSubmitButton();
+        }
+
+        function updateSubmitButton() {
+            document.getElementById('submitBtn').disabled = userAnswers.length < QUESTIONS.length;
+        }
+
+        async function submitQuiz() {
+            if (userAnswers.length < QUESTIONS.length) {
+                alert('请完成所有题目');
+                return;
+            }
+
+            showStep(3);
+
+            try {
+                const formData = new FormData();
+                formData.append('avatar', avatarFile);
+                formData.append('nickname', nickname);
+
+                const avatarRes = await fetch(CONFIG.API_AVATAR_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!avatarRes.ok) {
+                    throw new Error('头像分析失败');
+                }
+
+                const avatarData = await avatarRes.json();
+                
+                if (!avatarData.success) {
+                    throw new Error(avatarData.error || '头像分析失败');
+                }
+
+                baseScoreData = avatarData.data;
+
+                const quizRes = await fetch(CONFIG.API_QUIZ_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        nickname: nickname,
+                        base_score: baseScoreData.total_base_score,
+                        avatar_analysis: baseScoreData.avatar_analysis,
+                        nickname_analysis: baseScoreData.nickname_analysis,
+                        answers: userAnswers
+                    })
+                });
+
+                if (!quizRes.ok) {
+                    throw new Error('答题分析失败');
+                }
+
+                const quizData = await quizRes.json();
+                
+                if (!quizData.success) {
+                    throw new Error(quizData.error || '答题分析失败');
+                }
+
+                renderResult(quizData.data, baseScoreData);
+                showStep(4);
+
+            } catch (error) {
+                alert('分析失败: ' + error.message);
+                showStep(2);
+            }
+        }
+
+        function renderResult(data, baseData) {
+            const container = document.getElementById('resultCard');
+            
+            container.innerHTML = `
+                <div class="character-image" id="charImage" style="border-color: #ff6b35;">
+                    ?
+                </div>
+                <div class="character-name">${data.selected_character_id.replace('char_', '角色#')}</div>
+                <div class="character-source" id="charSource"></div>
+                <div class="resonance-title">${data.resonance_title}</div>
+                
+                <div class="score-display">${data.total_score}分</div>
+                
+                <div class="dimension-grid">
+                    <div class="dimension-item">
+                        <div class="dimension-label">行动力 D1</div>
+                        <div class="dimension-value">${data.dimensions.D1}/12</div>
+                    </div>
+                    <div class="dimension-item">
+                        <div class="dimension-label">智慧力 D2</div>
+                        <div class="dimension-value">${data.dimensions.D2}/12</div>
+                    </div>
+                    <div class="dimension-item">
+                        <div class="dimension-label">情感力 D3</div>
+                        <div class="dimension-value">${data.dimensions.D3}/12</div>
+                    </div>
+                    <div class="dimension-item">
+                        <div class="dimension-label">社交力 D4</div>
+                        <div class="dimension-value">${data.dimensions.D4}/12</div>
+                    </div>
+                    <div class="dimension-item" style="grid-column: span 2;">
+                        <div class="dimension-label">创造力 D5</div>
+                        <div class="dimension-value">${data.dimensions.D5}/12</div>
+                    </div>
+                </div>
+                
+                <div class="overall-comment">${data.overall_comment}</div>
+                
+                <button class="btn btn-secondary" onclick="downloadCard()">下载共鸣卡片</button>
+                <button class="btn btn-secondary" onclick="restartQuiz()">重新测定</button>
+            `;
+
+            window.resultData = data;
+            window.baseData = baseData;
+        }
+
+        function downloadCard() {
+            const card = document.getElementById('resultCard');
+            html2canvas(card, {
+                backgroundColor: '#1a1a2e',
+                scale: 2
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = '次元共鸣_' + nickname + '.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+
+        function restartQuiz() {
+            avatarFile = null;
+            avatarBase64 = null;
+            nickname = '';
+            baseScoreData = null;
+            userAnswers = [];
+            
+            document.getElementById('avatarPreview').innerHTML = '<span class="placeholder">+</span>';
+            document.getElementById('avatarInput').value = '';
+            document.getElementById('nicknameInput').value = '';
+            
+            showStep(1);
+        }
+
+        function showStep(stepNum) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + stepNum).classList.add('active');
+        }
+    </script>
+</body>
+</html>
