@@ -50,32 +50,52 @@ def select_candidate_characters(user_dimension_vector: list) -> list:
     ]
 
 
-def parse_quiz_answers(answers: list) -> dict:
-    dimensions = {'D1': 0, 'D2': 0, 'D3': 0, 'D4': 0, 'D5': 0}
-    dimension_counts = {'D1': 0, 'D2': 0, 'D3': 0, 'D4': 0, 'D5': 0}
-
+def calculate_dimensions(answers: list) -> dict:
+    """
+    汇总所有答题的多维度分数
+    每道题的 scores 对象可能同时包含多个维度的贡献值
+    """
+    dimensions = {"D1": 0, "D2": 0, "D3": 0, "D4": 0, "D5": 0}
     for answer in answers:
-        dim = answer.get('dimension')
-        score = answer.get('score', 0)
-        if dim in dimensions:
-            dimensions[dim] += score
-            dimension_counts[dim] += 1
+        for dim, score in answer.get("scores", {}).items():
+            if dim in dimensions:
+                dimensions[dim] += score
+    return dimensions
 
-    quiz_score = sum(dimensions.values())
 
-    quiz_details_lines = []
+def collect_personality_tags(answers: list) -> dict:
+    """
+    汇总所有答题的性格标签及出现频率
+    高频标签代表该用户性格的核心特征，传给AI作为画像补充
+    """
+    tag_counter = {}
     for answer in answers:
-        quiz_details_lines.append(
-            f"Q{answer['question_id']}: {answer['question_text']} → {answer['selected_option']} (+{answer['score']}分)"
+        for tag in answer.get("tags", []):
+            tag_counter[tag] = tag_counter.get(tag, 0) + 1
+    # 按频率降序排列，取前8个最显著标签
+    sorted_tags = sorted(tag_counter.items(), key=lambda x: x[1], reverse=True)
+    return [tag for tag, _ in sorted_tags[:8]]
+
+
+def calculate_quiz_score(dimensions: dict) -> int:
+    """答题总分 = 所有维度得分之和"""
+    return sum(dimensions.values())
+
+
+def format_quiz_details(answers: list) -> str:
+    """
+    将答题记录格式化为AI易于理解的文字描述
+    强调「选了什么」而非「得了几分」，让AI聚焦行为模式
+    """
+    lines = []
+    for i, answer in enumerate(answers, 1):
+        tags_str = "、".join(answer.get("tags", []))
+        lines.append(
+            f"Q{i}. {answer['question_text']}\n"
+            f"    → 选择：「{answer['selected_option']}」\n"
+            f"    → 折射特质：{tags_str}"
         )
-    quiz_details = "\n".join(quiz_details_lines)
-
-    return {
-        'dimensions': dimensions,
-        'dimension_counts': dimension_counts,
-        'quiz_score': quiz_score,
-        'quiz_details': quiz_details
-    }
+    return "\n".join(lines)
 
 
 @csrf_exempt
@@ -120,7 +140,8 @@ def analyze_avatar(request):
                     'nickname_score': result.get('nickname_score', 0),
                     'total_base_score': result.get('total_base_score', 0),
                     'avatar_analysis': result.get('avatar_analysis', ''),
-                    'nickname_analysis': result.get('nickname_analysis', '')
+                    'nickname_analysis': result.get('nickname_analysis', ''),
+                    'first_impression': result.get('first_impression', '')
                 }
             })
         finally:
@@ -144,15 +165,17 @@ def analyze_quiz(request):
         base_score = int(data.get('base_score', 0))
         avatar_analysis = data.get('avatar_analysis', '')
         nickname_analysis = data.get('nickname_analysis', '')
+        first_impression = data.get('first_impression', '')
         answers = data.get('answers', [])
 
         if not nickname or not answers:
             return JsonResponse({'success': False, 'error': '参数缺失'}, status=400)
 
-        parsed = parse_quiz_answers(answers)
-        quiz_score = parsed['quiz_score']
-        dimensions = parsed['dimensions']
-        quiz_details = parsed['quiz_details']
+        # 计算维度得分和性格标签
+        dimensions = calculate_dimensions(answers)
+        personality_tags = collect_personality_tags(answers)
+        quiz_score = calculate_quiz_score(dimensions)
+        quiz_details = format_quiz_details(answers)
 
         total_score = base_score + quiz_score
         level = determine_level(total_score)
@@ -162,20 +185,22 @@ def analyze_quiz(request):
 
         context_dict = {
             'nickname': nickname,
+            'first_impression': first_impression,
             'base_score': base_score,
             'quiz_score': quiz_score,
             'total_score': total_score,
             'level': level,
             'dimensions': dimensions,
+            'personality_tags': personality_tags,
             'quiz_details': quiz_details,
             'avatar_analysis': avatar_analysis,
             'nickname_analysis': nickname_analysis,
             'candidate_characters': candidate_characters
         }
 
-        messages = build_quiz_messages(context_dict)
+        quiz_messages = build_quiz_messages(context_dict)
 
-        ai_response = call_ai(messages)
+        ai_response = call_ai(quiz_messages)
 
         json_match = re.search(r'\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}', ai_response, re.DOTALL)
         if not json_match:
@@ -191,6 +216,8 @@ def analyze_quiz(request):
                 'overall_comment': result.get('overall_comment', ''),
                 'dimension_comments': result.get('dimension_comments', {}),
                 'resonance_reason': result.get('resonance_reason', ''),
+                'character_quote': result.get('character_quote', ''),
+                'hidden_trait': result.get('hidden_trait', ''),
                 'level': result.get('level', level),
                 'total_score': result.get('total_score', total_score),
                 'quiz_score': quiz_score,

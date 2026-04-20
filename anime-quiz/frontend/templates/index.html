@@ -247,6 +247,25 @@
             text-align: left;
             font-size: 14px;
         }
+        .char-quote {
+            font-style: italic;
+            color: #ffd93d;
+            border-left: 3px solid #ffd93d;
+            padding-left: 12px;
+            margin: 12px 0;
+            font-size: 14px;
+            text-align: left;
+        }
+        .hidden-trait {
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #c4b5fd;
+            margin-top: 10px;
+            text-align: left;
+        }
         .btn-secondary {
             background: rgba(255, 255, 255, 0.1);
             color: #fff;
@@ -330,96 +349,171 @@
         };
 
         const QUESTIONS = [
-            { id: 1, text: "朋友向你抱怨工作上的烦心事，你会？", options: [
-                { text: "立刻放下手头的事，认真倾听并安慰", score: 4, dimension: "D4" },
-                { text: "边听边给建议，效率优先", score: 3, dimension: "D4" },
-                { text: "听听看，但不太在意", score: 2, dimension: "D4" },
-                { text: "觉得太负能量，想转移话题", score: 1, dimension: "D4" }
-            ]},
-            { id: 2, text: "看到一个很有挑战性的谜题，你会？", options: [
-                { text: "立刻投入研究，废寝忘食也要解开", score: 4, dimension: "D2" },
-                { text: "先思考一下，找不到思路就放弃", score: 3, dimension: "D2" },
-                { text: "觉得浪费时间，直接看答案", score: 2, dimension: "D2" },
-                { text: "完全提不起兴趣", score: 1, dimension: "D2" }
-            ]},
-            { id: 3, text: "你获得了一笔意外的收入，你会？", options: [
-                { text: "全存起来或投资，为了未来做准备", score: 4, dimension: "D1" },
-                { text: "买一直想要但舍不得买的东西", score: 3, dimension: "D1" },
-                { text: "请朋友吃饭庆祝", score: 2, dimension: "D1" },
-                { text: "来一场说走就走的旅行", score: 1, dimension: "D1" }
-            ]},
-            { id: 4, text: "看到一部让你很感动的作品，你会？", options: [
-                { text: "沉浸在情绪中久久不能自拔", score: 4, dimension: "D3" },
-                { text: "会感动但很快恢复平静", score: 3, dimension: "D3" },
-                { text: "理性分析剧情的优缺点", score: 2, dimension: "D3" },
-                { text: "完全不会被打动", score: 1, dimension: "D3" }
-            ]},
-            { id: 5, text: "你需要为一个项目提出创意方案，你会？", options: [
-                { text: "天马行空地发散思维，再收敛筛选", score: 4, dimension: "D5" },
-                { text: "参考已有的优秀案例进行改良", score: 3, dimension: "D5" },
-                { text: "等待他人提出想法再补充", score: 2, dimension: "D5" },
-                { text: "按照既定模板填充内容", score: 1, dimension: "D5" }
-            ]},
-            { id: 6, text: "在团队讨论中，你的角色通常是？", options: [
-                { text: "领导者和决策者，推动进程", score: 4, dimension: "D4" },
-                { text: "积极的参与者和执行者", score: 3, dimension: "D4" },
-                { text: "提供关键想法的智囊", score: 2, dimension: "D4" },
-                { text: "安静的旁听者", score: 1, dimension: "D4" }
-            ]},
-            { id: 7, text: "学习一项新技能时，你更喜欢？", options: [
-                { text: "系统学习理论，再动手实践", score: 4, dimension: "D2" },
-                { text: "边做边学，在实践中摸索", score: 3, dimension: "D2" },
-                { text: "看视频教程，跟着步骤操作", score: 2, dimension: "D2" },
-                { text: "直接找人请教，少走弯路", score: 1, dimension: "D2" }
-            ]},
-            { id: 8, text: "你现在的情绪状态是？", options: [
-                { text: "内心充实而平静", score: 4, dimension: "D3" },
-                { text: "偶尔感到焦虑但总体积极", score: 3, dimension: "D3" },
-                { text: "时常感到孤独或空虚", score: 2, dimension: "D3" },
-                { text: "经常感到情绪低落", score: 1, dimension: "D3" }
-            ]},
-            { id: 9, text: "面对一个看似不可能完成的任务，你会？", options: [
-                { text: "制定详细计划，一步一步攻克", score: 4, dimension: "D1" },
-                { text: "先尝试，失败了再说", score: 3, dimension: "D1" },
-                { text: "想办法找到更简单的替代方案", score: 2, dimension: "D1" },
-                { text: "直接放弃或推给他人", score: 1, dimension: "D1" }
-            ]},
-            { id: 10, text: "你更喜欢什么样的故事？", options: [
-                { text: "充满想象力和世界观的科幻/奇幻", score: 4, dimension: "D5" },
-                { text: "反映社会现实的作品", score: 3, dimension: "D5" },
-                { text: "轻松搞笑的日常故事", score: 2, dimension: "D5" },
-                { text: "纪实类的作品", score: 1, dimension: "D5" }
-            ]},
-            { id: 11, text: "你通常如何度过周末？", options: [
-                { text: "学习和自我提升", score: 4, dimension: "D1" },
-                { text: "发展兴趣爱好", score: 3, dimension: "D1" },
-                { text: "社交和娱乐", score: 2, dimension: "D1" },
-                { text: "休息和发呆", score: 1, dimension: "D1" }
-            ]},
-            { id: 12, text: "当别人夸奖你时，你会？", options: [
-                { text: "开心但保持谦逊", score: 4, dimension: "D3" },
-                { text: "有点不好意思但暗暗高兴", score: 3, dimension: "D3" },
-                { text: "怀疑对方是否在讽刺", score: 2, dimension: "D3" },
-                { text: "完全不知道如何回应", score: 1, dimension: "D3" }
-            ]},
-            { id: 13, text: "你更看重产品的什么特性？", options: [
-                { text: "创新功能和独特设计", score: 4, dimension: "D5" },
-                { text: "实用性和性价比", score: 3, dimension: "D5" },
-                { text: "品牌和口碑", score: 2, dimension: "D5" },
-                { text: "外观和颜值", score: 1, dimension: "D5" }
-            ]},
-            { id: 14, text: "面对选择困难时，你会？", options: [
-                { text: "列出利弊表，仔细分析", score: 4, dimension: "D2" },
-                { text: "相信直觉，选择最吸引你的", score: 3, dimension: "D2" },
-                { text: "向有经验的人请教", score: 2, dimension: "D2" },
-                { text: "抛硬币决定", score: 1, dimension: "D2" }
-            ]},
-            { id: 15, text: "你认为人生最重要的是？", options: [
-                { text: "实现自我价值和理想", score: 4, dimension: "D1" },
-                { text: "拥有珍贵的人际关系", score: 3, dimension: "D1" },
-                { text: "活得开心快乐", score: 2, dimension: "D1" },
-                { text: "平静安稳地过一生", score: 1, dimension: "D1" }
-            ]}
+            {
+                id: 1,
+                dimensions: ["D1", "D3"],
+                question: "🌧️ 深夜11点，你突然收到一条消息：「我现在很难受，但没事」。你会怎么做？",
+                options: [
+                    { text: "回复「睡了吗？可以打电话」，然后等着", scores: { D1: 1, D3: 4 }, tags: ["情感敏锐", "守候型"] },
+                    { text: "直接打过去，不管对方说没事", scores: { D1: 4, D3: 3 }, tags: ["行动派", "强势关怀"] },
+                    { text: "发一段话说「我在，想聊就说」，然后刷着手机等", scores: { D1: 2, D3: 3 }, tags: ["温和守护", "不善表达"] },
+                    { text: "回复个「嗯」，觉得对方说没事就是没事", scores: { D1: 1, D3: 1 }, tags: ["边界感强", "情感钝感"] }
+                ]
+            },
+            {
+                id: 2,
+                dimensions: ["D2", "D5"],
+                question: "🗺️ 你和朋友在一座陌生城市迷路了，手机没信号，你会？",
+                options: [
+                    { text: "找最高的建筑物爬上去，俯瞰判断方向", scores: { D2: 3, D5: 4 }, tags: ["天马行空", "冒险直觉"] },
+                    { text: "回忆来时的路，推算当前位置", scores: { D2: 4, D5: 2 }, tags: ["逻辑推演", "方向感强"] },
+                    { text: "找当地人问路，用肢体语言沟通", scores: { D2: 2, D5: 3 }, tags: ["社交突破", "随机应变"] },
+                    { text: "找个咖啡馆坐下来，等信号恢复", scores: { D2: 1, D5: 1 }, tags: ["稳定优先", "等待型"] }
+                ]
+            },
+            {
+                id: 3,
+                dimensions: ["D4", "D3"],
+                question: "🎭 你发现一个新认识的人在刻意表演「自己很开心」，你会？",
+                options: [
+                    { text: "装作没发现，配合他演下去", scores: { D4: 2, D3: 2 }, tags: ["社交智慧", "保护他人"] },
+                    { text: "找个私下的时机悄悄问他还好吗", scores: { D4: 3, D3: 4 }, tags: ["细腻洞察", "主动靠近"] },
+                    { text: "直接说「你好像不太开心？」", scores: { D4: 2, D3: 3 }, tags: ["直接坦诚", "情感直觉"] },
+                    { text: "不确定自己的判断，什么都不做", scores: { D4: 1, D3: 2 }, tags: ["自我怀疑", "谨慎观察"] }
+                ]
+            },
+            {
+                id: 4,
+                dimensions: ["D1", "D2"],
+                question: "⚡ 你正在做一个重要决定，但信息还不够完整，截止时间快到了，你会？",
+                options: [
+                    { text: "基于现有信息立刻决定，错了再调整", scores: { D1: 4, D2: 2 }, tags: ["果断行动", "容错思维"] },
+                    { text: "压缩时间快速收集最关键的缺失信息", scores: { D1: 3, D2: 4 }, tags: ["高效决策", "信息控"] },
+                    { text: "选择风险最小的那个选项", scores: { D1: 1, D2: 3 }, tags: ["规避风险", "保守稳健"] },
+                    { text: "要求延期，没把握不行动", scores: { D1: 1, D2: 2 }, tags: ["完美主义", "压力规避"] }
+                ]
+            },
+            {
+                id: 5,
+                dimensions: ["D5", "D4"],
+                question: "🎪 朋友让你负责策划一次聚会，你会做什么样的方案？",
+                options: [
+                    { text: "搞一个有主题剧情的沉浸式聚会，让大家扮演角色", scores: { D5: 4, D4: 3 }, tags: ["创造力爆棚", "氛围营造者"] },
+                    { text: "找一个大家都没去过的地方，探索式聚会", scores: { D5: 3, D4: 4 }, tags: ["探索欲", "社交催化剂"] },
+                    { text: "订好餐厅，安排好时间，确保每个人都舒适", scores: { D5: 1, D4: 3 }, tags: ["细心周到", "执行力强"] },
+                    { text: "在群里发投票让大家自己决定", scores: { D5: 1, D4: 2 }, tags: ["民主型", "不愿主导"] }
+                ]
+            },
+            {
+                id: 6,
+                dimensions: ["D3", "D5"],
+                question: "🌌 如果你的心情可以变成一种天气，今天大概是？",
+                options: [
+                    { text: "晴天，有点热，偶尔烦躁", scores: { D3: 2, D5: 2 }, tags: ["务实现实", "情绪稳定"] },
+                    { text: "阴天，说不上难受，就是有点压抑", scores: { D3: 3, D5: 3 }, tags: ["敏感内敛", "情绪丰富"] },
+                    { text: "雷阵雨，来得快去得快，哭完就好了", scores: { D3: 4, D5: 2 }, tags: ["情绪直接", "恢复力强"] },
+                    { text: "极光——你说不清楚，但它很美", scores: { D3: 3, D5: 4 }, tags: ["感性浪漫", "内心世界丰富"] }
+                ]
+            },
+            {
+                id: 7,
+                dimensions: ["D1", "D4"],
+                question: "🔥 你们团队负责的项目眼看要搞砸，但没人愿意站出来，你会？",
+                options: [
+                    { text: "站出来接手，不管别人怎么看", scores: { D1: 4, D4: 3 }, tags: ["责任感", "天然领袖"] },
+                    { text: "私下推动最有能力的人站出来", scores: { D1: 2, D4: 4 }, tags: ["幕后推手", "识人善用"] },
+                    { text: "说出你观察到的问题，但不主动接手", scores: { D1: 2, D4: 2 }, tags: ["理性旁观", "边界清晰"] },
+                    { text: "沉默地把自己负责的部分做好", scores: { D1: 1, D4: 1 }, tags: ["独善其身", "低调务实"] }
+                ]
+            },
+            {
+                id: 8,
+                dimensions: ["D2", "D3"],
+                question: "📖 你正在读一本书，越读越发现它描述的「坏人」其实有他的道理，你会？",
+                options: [
+                    { text: "感到不安，你不希望自己开始同情反派", scores: { D2: 2, D3: 3 }, tags: ["道德感强", "情绪冲突"] },
+                    { text: "继续分析，坏人的逻辑往往最能揭露现实", scores: { D2: 4, D3: 2 }, tags: ["冷静分析", "理性探索"] },
+                    { text: "觉得这个作者很厉害，能写出这种复杂性", scores: { D2: 3, D3: 3 }, tags: ["审美敏感", "欣赏复杂"] },
+                    { text: "把这段分享给朋友，想听听他们怎么想", scores: { D2: 2, D3: 4 }, tags: ["共鸣渴望", "情感分享"] }
+                ]
+            },
+            {
+                id: 9,
+                dimensions: ["D5", "D1"],
+                question: "🛸 你脑子里有一个「没人做过的好主意」，但实现它需要花掉你6个月，你会？",
+                options: [
+                    { text: "立刻开始，想到就做，6个月很快", scores: { D5: 3, D1: 4 }, tags: ["冲劲十足", "理想主义"] },
+                    { text: "先做一个最小版本验证，再决定是否全力投入", scores: { D5: 4, D1: 3 }, tags: ["创造+理性", "实验思维"] },
+                    { text: "把想法记下来，等合适时机再说", scores: { D5: 3, D1: 1 }, tags: ["创意丰富", "执行力弱"] },
+                    { text: "找人合作，一个人很难坚持", scores: { D5: 2, D1: 2 }, tags: ["务实协作", "自知之明"] }
+                ]
+            },
+            {
+                id: 10,
+                dimensions: ["D4", "D2"],
+                question: "🎯 你发现一个认识的人正在传播一个错误信息，你会？",
+                options: [
+                    { text: "直接公开纠正，不管尴不尴尬", scores: { D4: 2, D2: 4 }, tags: ["真相优先", "直接型"] },
+                    { text: "私信告诉他，给他台阶下", scores: { D4: 4, D2: 3 }, tags: ["高情商纠错", "顾全大局"] },
+                    { text: "不说，但在心里默默给他扣了分", scores: { D4: 1, D2: 2 }, tags: ["沉默评判", "避免冲突"] },
+                    { text: "要看错误有多严重，小错误就算了", scores: { D4: 2, D2: 2 }, tags: ["灵活判断", "不较真"] }
+                ]
+            },
+            {
+                id: 11,
+                dimensions: ["D3", "D4"],
+                question: "🪞 你在一次聚会上说了一个笑话，没人笑，现场沉默了3秒，你会？",
+                options: [
+                    { text: "自己先笑，然后说「好吧这个笑话只有我觉得好笑」", scores: { D3: 2, D4: 4 }, tags: ["自嘲解围", "社交高手"] },
+                    { text: "内心暗暗尴尬，但面上若无其事地转移话题", scores: { D3: 3, D4: 3 }, tags: ["外冷内热", "掩饰型"] },
+                    { text: "事后反复回想，晚上睡觉还在想这件事", scores: { D3: 4, D4: 1 }, tags: ["高度敏感", "反刍型"] },
+                    { text: "真的没放在心上，下一秒就忘了", scores: { D3: 1, D4: 3 }, tags: ["钝感力强", "自我稳定"] }
+                ]
+            },
+            {
+                id: 12,
+                dimensions: ["D2", "D1"],
+                question: "🧪 你喜欢哪种解决问题的方式？",
+                options: [
+                    { text: "先弄清楚问题的本质，再想解法", scores: { D2: 4, D1: 2 }, tags: ["本质思考", "慢热型"] },
+                    { text: "边做边想，在实践中找到方向", scores: { D2: 2, D1: 4 }, tags: ["实战派", "经验学习"] },
+                    { text: "找到做过类似事情的人，学习他们的方法", scores: { D2: 3, D1: 2 }, tags: ["借鉴智慧", "谦逊学习"] },
+                    { text: "拆解成小步骤，逐一击破", scores: { D2: 3, D1: 3 }, tags: ["结构化思维", "稳扎稳打"] }
+                ]
+            },
+            {
+                id: 13,
+                dimensions: ["D5", "D3"],
+                question: "🎵 你一个人在家，突然某首歌让你鼻酸，你会？",
+                options: [
+                    { text: "单曲循环，彻底沉进去", scores: { D5: 3, D3: 4 }, tags: ["情感沉浸", "内向感性"] },
+                    { text: "把歌发给某个人，什么都不说", scores: { D5: 4, D3: 3 }, tags: ["含蓄表达", "情感传递"] },
+                    { text: "想了一下为什么会感动，然后去做别的事", scores: { D5: 2, D3: 2 }, tags: ["理性情感", "自我观察"] },
+                    { text: "拿起笔或手机，把这种感觉记下来", scores: { D5: 4, D3: 4 }, tags: ["创作冲动", "情感表达者"] }
+                ]
+            },
+            {
+                id: 14,
+                dimensions: ["D1", "D5"],
+                question: "🌱 你理想中的「最好的自己」是什么样的？",
+                options: [
+                    { text: "能说到做到，言出必行的人", scores: { D1: 4, D5: 2 }, tags: ["执行力信仰", "目标导向"] },
+                    { text: "能做出让人眼前一亮的作品的人", scores: { D1: 2, D5: 4 }, tags: ["创作渴望", "留下印记"] },
+                    { text: "能真正理解并帮助他人的人", scores: { D1: 2, D5: 3 }, tags: ["利他主义", "情感使命"] },
+                    { text: "能把复杂的事情想清楚、说明白的人", scores: { D1: 3, D5: 3 }, tags: ["清晰思考", "影响力渴望"] }
+                ]
+            },
+            {
+                id: 15,
+                dimensions: ["D1", "D2", "D3", "D4", "D5"],
+                question: "🌠 如果你在一个架空世界里，你最想扮演哪种存在？",
+                options: [
+                    { text: "站在最前线的战士，用身体守护背后的人", scores: { D1: 4, D2: 1, D3: 3, D4: 2, D5: 1 }, tags: ["守护者", "前线英雄", "牺牲精神"] },
+                    { text: "隐于幕后的谋士，掌控全局却不显露", scores: { D1: 1, D2: 4, D3: 2, D4: 2, D5: 3 }, tags: ["棋局掌控者", "智慧至上", "神秘感"] },
+                    { text: "游历四方的旅人，连接不同的人和故事", scores: { D1: 3, D2: 2, D3: 3, D4: 4, D5: 3 }, tags: ["自由灵魂", "故事收集者", "连接者"] },
+                    { text: "创造世界规则的神明或魔法师", scores: { D1: 2, D2: 3, D3: 2, D4: 1, D5: 4 }, tags: ["创世者", "规则制定者", "孤独强者"] }
+                ]
+            }
         ];
 
         let avatarFile = null;
@@ -434,7 +528,7 @@
                 avatarFile = file;
                 const reader = new FileReader();
                 reader.onload = function(ev) {
-                    document.getElementById('avatarPreview').innerHTML = 
+                    document.getElementById('avatarPreview').innerHTML =
                         '<img src="' + ev.target.result + '" alt="avatar">';
                     avatarBase64 = ev.target.result;
                 };
@@ -464,7 +558,7 @@
             container.innerHTML = QUESTIONS.map(q => `
                 <div class="question" id="question-${q.id}">
                     <div class="question-title">第${q.id}题</div>
-                    <div class="question-text">${q.text}</div>
+                    <div class="question-text">${q.question}</div>
                     ${q.options.map((opt, idx) => `
                         <button class="option" onclick="selectOption(${q.id}, ${idx}, this)">
                             ${opt.text}
@@ -477,28 +571,28 @@
         function selectOption(questionId, optionIndex, element) {
             const question = QUESTIONS.find(q => q.id === questionId);
             const questionEl = document.getElementById(`question-${questionId}`);
-            
+
             questionEl.querySelectorAll('.option').forEach(btn => btn.classList.remove('selected'));
             element.classList.add('selected');
 
             const option = question.options[optionIndex];
-            
+
             const existingIndex = userAnswers.findIndex(a => a.question_id === questionId);
             if (existingIndex >= 0) {
                 userAnswers[existingIndex] = {
                     question_id: questionId,
-                    question_text: question.text,
+                    question_text: question.question,
                     selected_option: option.text,
-                    score: option.score,
-                    dimension: option.dimension
+                    scores: option.scores,
+                    tags: option.tags
                 };
             } else {
                 userAnswers.push({
                     question_id: questionId,
-                    question_text: question.text,
+                    question_text: question.question,
                     selected_option: option.text,
-                    score: option.score,
-                    dimension: option.dimension
+                    scores: option.scores,
+                    tags: option.tags
                 });
             }
 
@@ -532,7 +626,7 @@
                 }
 
                 const avatarData = await avatarRes.json();
-                
+
                 if (!avatarData.success) {
                     throw new Error(avatarData.error || '头像分析失败');
                 }
@@ -549,6 +643,7 @@
                         base_score: baseScoreData.total_base_score,
                         avatar_analysis: baseScoreData.avatar_analysis,
                         nickname_analysis: baseScoreData.nickname_analysis,
+                        first_impression: baseScoreData.first_impression,
                         answers: userAnswers
                     })
                 });
@@ -558,7 +653,7 @@
                 }
 
                 const quizData = await quizRes.json();
-                
+
                 if (!quizData.success) {
                     throw new Error(quizData.error || '答题分析失败');
                 }
@@ -574,7 +669,8 @@
 
         function renderResult(data, baseData) {
             const container = document.getElementById('resultCard');
-            
+            const dimensionComments = data.dimension_comments || {};
+
             container.innerHTML = `
                 <div class="character-image" id="charImage" style="border-color: #ff6b35;">
                     ?
@@ -582,9 +678,9 @@
                 <div class="character-name">${data.selected_character_id.replace('char_', '角色#')}</div>
                 <div class="character-source" id="charSource"></div>
                 <div class="resonance-title">${data.resonance_title}</div>
-                
+
                 <div class="score-display">${data.total_score}分</div>
-                
+
                 <div class="dimension-grid">
                     <div class="dimension-item">
                         <div class="dimension-label">行动力 D1</div>
@@ -607,9 +703,12 @@
                         <div class="dimension-value">${data.dimensions.D5}/12</div>
                     </div>
                 </div>
-                
+
                 <div class="overall-comment">${data.overall_comment}</div>
-                
+
+                ${data.character_quote ? `<div class="char-quote">"${data.character_quote}"</div>` : ''}
+                ${data.hidden_trait ? `<div class="hidden-trait">${data.hidden_trait}</div>` : ''}
+
                 <button class="btn btn-secondary" onclick="downloadCard()">下载共鸣卡片</button>
                 <button class="btn btn-secondary" onclick="restartQuiz()">重新测定</button>
             `;
@@ -637,11 +736,11 @@
             nickname = '';
             baseScoreData = null;
             userAnswers = [];
-            
+
             document.getElementById('avatarPreview').innerHTML = '<span class="placeholder">+</span>';
             document.getElementById('avatarInput').value = '';
             document.getElementById('nicknameInput').value = '';
-            
+
             showStep(1);
         }
 
