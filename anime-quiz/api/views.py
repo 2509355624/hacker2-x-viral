@@ -175,9 +175,43 @@ def analyze_quiz(request):
         # 允许空答题（用于跳过测试）
         if not answers:
             answers = []
-            dimensions = {'D1': 12, 'D2': 8, 'D3': 10, 'D4': 10, 'D5': 6}
-            personality_tags = ['热血', '坚韧', '不抛弃不放弃']
-            quiz_score = 46
+            # 基于头像分析结果生成维度得分
+            # 这里我们使用一个简单的算法，根据头像得分和昵称得分来生成维度得分
+            # 实际项目中可以使用更复杂的算法或调用AI来生成
+            avatar_score = base_score // 2
+            nickname_score = base_score - avatar_score
+            
+            # 根据头像得分和昵称得分计算维度得分
+            # 头像得分影响D1（行动力）和D3（情感力）
+            # 昵称得分影响D2（智慧力）和D4（社交力）
+            # D5（创造力）由两者共同影响
+            dimensions = {
+                'D1': min(15, 8 + avatar_score // 2),  # 行动力
+                'D2': min(15, 8 + nickname_score // 2),  # 智慧力
+                'D3': min(15, 8 + avatar_score // 2),  # 情感力
+                'D4': min(15, 8 + nickname_score // 2),  # 社交力
+                'D5': min(15, 6 + (avatar_score + nickname_score) // 4)  # 创造力
+            }
+            
+            # 基于头像分析结果生成性格标签
+            personality_tags = []
+            if avatar_score >= 15:
+                personality_tags.extend(['二次元深度爱好者', '动漫角色控'])
+            elif avatar_score >= 10:
+                personality_tags.extend(['动漫爱好者', '日系审美'])
+            else:
+                personality_tags.extend(['二次元入门', '潜力股'])
+            
+            if nickname_score >= 15:
+                personality_tags.extend(['次元语言大师', '梗王'])
+            elif nickname_score >= 10:
+                personality_tags.extend(['二次元文化爱好者', '日系词汇控'])
+            else:
+                personality_tags.extend(['低调内敛', '务实'])
+            
+            # 确保标签数量适中
+            personality_tags = personality_tags[:6]
+            quiz_score = sum(dimensions.values())
         else:
             # 计算维度得分和性格标签
             dimensions = calculate_dimensions(answers)

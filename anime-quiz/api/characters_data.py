@@ -86,7 +86,7 @@ CHARACTERS_DATA = [
         "rarity_color": "#FF6B35",
         "tags": ["傲娇", "独立", "正义感"],
         "vector": [3, 4, 3, 2, 2],
-        "image_path": "resources/images/char_08.png",
+        "image_path": "resources/images/御坂美琴.png",   
         "description": "你总是嘴硬心软，明明在意却不肯说出口。电磁炮不只是你的能力，更是你的态度。"
     },
     {
@@ -97,7 +97,7 @@ CHARACTERS_DATA = [
         "rarity_color": "#9B59B6",
         "tags": ["吐槽", "孤独", "温柔"],
         "vector": [2, 4, 2, 1, 3],
-        "image_path": "resources/images/char_09.png",
+        "image_path": "resources/images/比企谷八幡.png",
         "description": "你总说一个人就好，但每次都在用自己的方式守护别人。真实得让人心疼。"
     },
     {
@@ -108,7 +108,7 @@ CHARACTERS_DATA = [
         "rarity_color": "#9B59B6",
         "tags": ["执着", "牺牲", "成长"],
         "vector": [3, 3, 3, 2, 4],
-        "image_path": "resources/images/char_10.png",
+        "image_path": "resources/images/爱德华.png",
         "description": "等价交换是你的信条，但你知道有些东西失去后，就再也换不回来了。"
     },
     {
@@ -117,21 +117,21 @@ CHARACTERS_DATA = [
         "source": "《Re:从零开始的异世界》",
         "rarity": "SR",
         "rarity_color": "#9B59B6",
-        "tags": ["忠诚", "温柔", "坚强"],
+        "tags": ["忠诚", "温柔", "坚强"],   
         "vector": [2, 2, 4, 3, 1],
-        "image_path": "resources/images/char_11.png",
+        "image_path": "resources/images/雷姆.png",
         "description": "你是那种会记住所有微小幸福的人。即使身处黑暗，也依然相信光明。"
     },
     {
         "id": "char_12",
-        "name": "工藤新一",
-        "source": "《名侦探柯南》",
+        "name": "李饼",
+        "source": "《大理寺日志》",
         "rarity": "SSR",
-        "rarity_color": "#FF6B35",
-        "tags": ["推理", "正义", "自信"],
+        "rarity_color": "#4A90E2",
+        "tags": ["断案", "机敏", "坚守正义"],
         "vector": [3, 4, 2, 3, 2],
-        "image_path": "resources/images/char_12.png",
-        "description": "真相只有一个——你的逻辑和直觉同样敏锐，总是能看穿问题的本质。"
+        "image_path": "resources/images/李饼.png",
+        "description": "明辨是非勘破奇案，心怀苍生坚守公道，于朝堂风波中守住本心与正义。"
     },
     {
         "id": "char_13",
@@ -140,8 +140,8 @@ CHARACTERS_DATA = [
         "rarity": "SR",
         "rarity_color": "#9B59B6",
         "tags": ["半妖", "热血", "矛盾"],
-        "vector": [4, 2, 3, 2, 2],
-        "image_path": "resources/images/char_13.png",
+        "vector": [4, 2, 3, 2, 2],  
+        "image_path": "resources/images/犬夜叉.png",
         "description": "你站在两个世界的中间，总是在选择中挣扎。但每一次抉择，都让你更加完整。"
     },
     {
@@ -152,18 +152,18 @@ CHARACTERS_DATA = [
         "rarity_color": "#FF6B35",
         "tags": ["孤独", "强大", "迷茫"],
         "vector": [3, 3, 2, 1, 3],
-        "image_path": "resources/images/char_14.png",
+        "image_path": "resources/images/黑岩射手.png",
         "description": "你习惯了独自承受一切，即使内心有着无法言说的孤独，也依然战斗着。"
     },
     {
-        "id": "char_15",
+        "id": "char_15",    
         "name": "神乐",
         "source": "《银魂》",
         "rarity": "R",
         "rarity_color": "#3498DB",
         "tags": ["吐槽", "自由", "保护"],
         "vector": [3, 2, 3, 3, 2],
-        "image_path": "resources/images/char_15.png",
+        "image_path": "resources/images/神乐.png",
         "description": "你是那种嘴上不饶人、心里却装着所有人的类型。虽然嘴硬，但其实比谁都柔软。"
     }
 ]
