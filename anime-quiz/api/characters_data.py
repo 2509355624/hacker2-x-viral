@@ -9,7 +9,7 @@ CHARACTERS_DATA = [
         "rarity_color": "#FF6B35",
         "tags": ["热血", "坚韧", "不抛弃不放弃"],
         "vector": [4, 2, 3, 4, 2],
-        "image_path": "resources/images/char_01.png",
+        "image_path": "resources/images/鸣人.png",
         "description": "无论前方是什么，都要向前冲的信念者。你身上有一种感染他人的力量。"
     },
     {
@@ -20,7 +20,7 @@ CHARACTERS_DATA = [
         "rarity_color": "#FF6B35",
         "tags": ["自由", "直觉", "无拘无束"],
         "vector": [4, 1, 3, 3, 3],
-        "image_path": "resources/images/char_02.png",
+        "image_path": "resources/images/路飞.png",
         "description": "不被定义，不被束缚。你的魅力在于那股天然的、无可复制的自由感。"
     },
     {
@@ -31,7 +31,7 @@ CHARACTERS_DATA = [
         "rarity_color": "#9B59B6",
         "tags": ["善良", "坚定", "守护者"],
         "vector": [3, 2, 4, 3, 2],
-        "image_path": "resources/images/char_03.png",
+        "image_path": "resources/images/灶门炭治郎.png",
         "description": "温柔是你的盾，坚定是你的刃。你用情感驱动行动，守护着重要的人。"
     },
     {
@@ -42,7 +42,7 @@ CHARACTERS_DATA = [
         "rarity_color": "#FF6B35",
         "tags": ["独特", "领袖气质", "创造混乱"],
         "vector": [4, 3, 2, 4, 4],
-        "image_path": "resources/images/char_04.png",
+        "image_path": "resources/images/凉宫春日.png",
         "description": "世界因你而运转。你不接受平凡，你的存在本身就是一个事件。"
     },
     {
@@ -53,7 +53,7 @@ CHARACTERS_DATA = [
         "rarity_color": "#FFD700",
         "tags": ["成长", "情感觉醒", "优雅"],
         "vector": [2, 3, 4, 2, 4],
-        "image_path": "resources/images/char_05.png",
+        "image_path": "resources/images/薇尔莉特.png",
         "description": "你在慢慢学习如何感受世界，每一次触动都比别人更深刻、更真实。"
     },
     {
@@ -64,7 +64,7 @@ CHARACTERS_DATA = [
         "rarity_color": "#3498DB",
         "tags": ["随性", "乐观", "无厘头"],
         "vector": [3, 1, 3, 4, 3],
-        "image_path": "resources/images/char_06.png",
+        "image_path": "resources/images/阿库娅.png",
         "description": "你把快乐带给周围的人，即便自己有时一团糟，也能笑着面对一切。"
     },
     {
@@ -75,7 +75,7 @@ CHARACTERS_DATA = [
         "rarity_color": "#9B59B6",
         "tags": ["好奇心旺盛", "真诚", "专注"],
         "vector": [2, 3, 4, 3, 3],
-        "image_path": "resources/images/char_07.png",
+        "image_path": "resources/images/千反田.png",
         "description": "我很好奇——这三个字是你的起点，也是打开世界的方式。"
     },
     {
@@ -165,170 +165,5 @@ CHARACTERS_DATA = [
         "vector": [3, 2, 3, 3, 2],
         "image_path": "resources/images/char_15.png",
         "description": "你是那种嘴上不饶人、心里却装着所有人的类型。虽然嘴硬，但其实比谁都柔软。"
-    },
-    {
-        "id": "char_16",
-        "name": "五条悟",
-        "source": "《咒术回战》",
-        "rarity": "SSR",
-        "rarity_color": "#FF6B35",
-        "tags": ["天才", "自由", "亦正亦邪"],
-        "vector": [3, 4, 2, 4, 4],
-        "image_path": "resources/images/char_16.png",
-        "description": "「术式名为无下限」，你用天才的方式活着，看似轻浮实则深不可测。"
-    },
-    {
-        "id": "char_17",
-        "name": "太宰治",
-        "source": "《文豪野犬》",
-        "rarity": "SSR",
-        "rarity_color": "#FF6B35",
-        "tags": ["丧", "优雅", "求死"],
-        "vector": [2, 4, 3, 2, 4],
-        "image_path": "resources/images/char_17.png",
-        "description": "「人间失格」不只是你的异能，更像是你的人生哲学。渴望死亡却又热爱美酒与樱花。"
-    },
-    {
-        "id": "char_18",
-        "name": "蝴蝶忍",
-        "source": "《鬼灭之刃》",
-        "rarity": "SR",
-        "rarity_color": "#9B59B6",
-        "tags": ["腹黑", "毒舌", "坚韧"],
-        "vector": [3, 4, 3, 3, 3],
-        "image_path": "resources/images/char_18.png",
-        "description": "笑容之下藏着刀锋。你用毒舌和优雅包裹着坚韧的意志，从不向命运低头。"
-    },
-    {
-        "id": "char_19",
-        "name": "七海建人",
-        "source": "《咒术回战》",
-        "rarity": "SR",
-        "rarity_color": "#9B59B6",
-        "tags": ["社畜", "务实", "吐槽"],
-        "vector": [3, 4, 1, 1, 2],
-        "image_path": "resources/images/char_19.png",
-        "description": "「劳动最美好」是你的信条。看似冷漠的吐槽背后，是看透一切的成熟灵魂。"
-    },
-    {
-        "id": "char_20",
-        "name": "夜翼",
-        "source": "《蝙蝠侠》",
-        "rarity": "SSR",
-        "rarity_color": "#FF6B35",
-        "tags": ["神秘", "守护", "亦正亦邪"],
-        "vector": [3, 3, 2, 2, 4],
-        "image_path": "resources/images/char_20.png",
-        "description": "你总在光明与黑暗之间徘徊，不是不敢面对，而是看得太透。"
-    },
-    {
-        "id": "char_21",
-        "name": "空条承太郎",
-        "source": "《JOJO的奇妙冒险》",
-        "rarity": "SSR",
-        "rarity_color": "#FF6B35",
-        "tags": ["冷静", "强大", "护短"],
-        "vector": [4, 3, 1, 2, 2],
-        "image_path": "resources/images/char_21.png",
-        "description": "「用不着神之演一出」，你的强大不需要解释。沉默背后是绝对的守护。"
-    },
-    {
-        "id": "char_22",
-        "name": "灰原哀",
-        "source": "《名侦探柯南》",
-        "rarity": "SR",
-        "rarity_color": "#9B59B6",
-        "tags": ["高冷", "智慧", "内心柔软"],
-        "vector": [2, 4, 3, 1, 3],
-        "image_path": "resources/images/char_22.png",
-        "description": "你用冷漠包裹脆弱，用智慧武装自己。在黑暗里穿梭，却从未放弃寻找光明。"
-    },
-    {
-        "id": "char_23",
-        "name": "志摩尔",
-        "source": "《进击的巨人》",
-        "rarity": "SR",
-        "rarity_color": "#9B59B6",
-        "tags": ["音乐", "温柔", "孤独"],
-        "vector": [2, 3, 4, 2, 4],
-        "image_path": "resources/images/char_23.png",
-        "description": "你把情感都写进旋律里，不擅言辞却能用音符触达人心最深处。"
-    },
-    {
-        "id": "char_24",
-        "name": "利威尔·阿克曼",
-        "source": "《进击的巨人》",
-        "rarity": "SSR",
-        "rarity_color": "#FF6B35",
-        "tags": ["强大", "洁癖", "责任"],
-        "vector": [4, 3, 2, 2, 1],
-        "image_path": "resources/images/char_24.png",
-        "description": "「人类最强」的背后是不为人知的牺牲与担当。你把所有人都护在身后，却独自承受重量。"
-    },
-    {
-        "id": "char_25",
-        "name": "桐人",
-        "source": "《刀剑神域》",
-        "rarity": "SSR",
-        "rarity_color": "#FF6B35",
-        "tags": ["独狼", "纯粹", "强"],
-        "vector": [4, 2, 1, 1, 4],
-        "image_path": "resources/images/char_25.png",
-        "description": "你不需要队友，不需要羁绊。一把剑，一壶酒，足以浪迹天涯。"
-    },
-    {
-        "id": "char_26",
-        "name": "有马公生",
-        "source": "《四月是你的谎言》",
-        "rarity": "SR",
-        "rarity_color": "#9B59B6",
-        "tags": ["音乐", "温柔", "守护"],
-        "vector": [2, 3, 4, 3, 4],
-        "image_path": "resources/images/char_26.png",
-        "description": "你像音符一样美丽而短暂，用尽力气只为在世界上留下最温柔的印记。"
-    },
-    {
-        "id": "char_27",
-        "name": "折原临也",
-        "source": "《无头骑士异闻录》",
-        "rarity": "SR",
-        "rarity_color": "#9B59B6",
-        "tags": ["腹黑", "观察", "自由"],
-        "vector": [2, 4, 2, 3, 3],
-        "image_path": "resources/images/char_27.png",
-        "description": "「我不喜欢别人指导我」，你把世界当舞台，静静观察着每个人的独角戏。"
-    },
-    {
-        "id": "char_28",
-        "name": "神户大助",
-        "source": "《橡皮擦》",
-        "rarity": "SR",
-        "rarity_color": "#9B59B6",
-        "tags": ["梦想", "纯粹", "感染力"],
-        "vector": [4, 2, 4, 4, 3],
-        "image_path": "resources/images/char_28.png",
-        "description": "你用纯粹的梦想感染着每一个人，世界因你而有了不一样的色彩。"
-    },
-    {
-        "id": "char_29",
-        "name": "影山茂夫",
-        "source": "《灵能百分百》",
-        "rarity": "SR",
-        "rarity_color": "#9B59B6",
-        "tags": ["呆萌", "强大", "成长"],
-        "vector": [2, 2, 3, 2, 2],
-        "image_path": "resources/images/char_29.png",
-        "description": "「要建立更更更更更好的关系」，你用平凡的姿态承载着不平凡的力量。"
-    },
-    {
-        "id": "char_30",
-        "name": "一方通行",
-        "source": "《科学的超电磁炮》",
-        "rarity": "SSR",
-        "rarity_color": "#FF6B35",
-        "tags": ["中二", "强大", "迷失"],
-        "vector": [3, 3, 1, 1, 3],
-        "image_path": "resources/images/char_30.png",
-        "description": "「这个世界上没有运气，只有不同的变量」，你用绝对的力量守护着最后的纯真。"
-    },
+    }
 ]

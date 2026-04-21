@@ -16,13 +16,13 @@ MAX_FILE_SIZE = 5 * 1024 * 1024
 
 
 def determine_level(total_score: int) -> str:
-    if total_score <= 40:
+    if total_score <= 60:
         return "麻瓜"
-    elif total_score <= 65:
+    elif total_score <= 100:
         return "入门见习生"
-    elif total_score <= 90:
+    elif total_score <= 140:
         return "中级觉醒者"
-    elif total_score <= 115:
+    elif total_score <= 180:
         return "高阶术士"
     else:
         return "次元大祭司"
@@ -44,7 +44,8 @@ def select_candidate_characters(user_dimension_vector: list) -> list:
             'source': item['char']['source'],
             'rarity': item['char']['rarity'],
             'tags': item['char']['tags'],
-            'description': item['char']['description']
+            'description': item['char']['description'],
+            'image_path': item['char'].get('image_path', '')
         }
         for item in scored[:5]
     ]
@@ -168,13 +169,20 @@ def analyze_quiz(request):
         first_impression = data.get('first_impression', '')
         answers = data.get('answers', [])
 
-        if not nickname or not answers:
+        if not nickname:
             return JsonResponse({'success': False, 'error': '参数缺失'}, status=400)
 
-        # 计算维度得分和性格标签
-        dimensions = calculate_dimensions(answers)
-        personality_tags = collect_personality_tags(answers)
-        quiz_score = calculate_quiz_score(dimensions)
+        # 允许空答题（用于跳过测试）
+        if not answers:
+            answers = []
+            dimensions = {'D1': 12, 'D2': 8, 'D3': 10, 'D4': 10, 'D5': 6}
+            personality_tags = ['热血', '坚韧', '不抛弃不放弃']
+            quiz_score = 46
+        else:
+            # 计算维度得分和性格标签
+            dimensions = calculate_dimensions(answers)
+            personality_tags = collect_personality_tags(answers)
+            quiz_score = sum(dimensions.values())
         quiz_details = format_quiz_details(answers)
 
         total_score = base_score + quiz_score
@@ -208,10 +216,16 @@ def analyze_quiz(request):
 
         result = json.loads(json_match.group())
 
+        selected_char_id = result.get('selected_character_id', 'char_01')
+        selected_char = next((c for c in candidate_characters if c['id'] == selected_char_id), candidate_characters[0])
+
         return JsonResponse({
             'success': True,
             'data': {
-                'selected_character_id': result.get('selected_character_id', 'char_01'),
+                'selected_character_id': selected_char_id,
+                'selected_character_name': selected_char.get('name', ''),
+                'selected_character_source': selected_char.get('source', ''),
+                'selected_character_image': '/static/' + selected_char.get('image_path', ''),
                 'resonance_title': result.get('resonance_title', ''),
                 'overall_comment': result.get('overall_comment', ''),
                 'dimension_comments': result.get('dimension_comments', {}),

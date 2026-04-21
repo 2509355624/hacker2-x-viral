@@ -19,7 +19,7 @@
             color: #fff;
         }
         .container {
-            max-width: 480px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 20px;
             min-height: 100vh;
@@ -132,90 +132,73 @@
             cursor: not-allowed;
             transform: none;
         }
-        .quiz-container {
-            max-height: 400px;
-            overflow-y: auto;
-            margin-bottom: 20px;
-            padding-right: 5px;
-        }
-        .quiz-container::-webkit-scrollbar {
-            width: 4px;
-        }
-        .quiz-container::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 2px;
-        }
-        .question {
-            margin-bottom: 20px;
-            padding: 15px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-        }
-        .question-title {
-            font-size: 14px;
-            color: #a0a0a0;
-            margin-bottom: 10px;
-        }
-        .question-text {
-            font-size: 15px;
-            margin-bottom: 12px;
-            line-height: 1.5;
-        }
-        .option {
-            display: block;
-            width: 100%;
-            padding: 10px 15px;
-            margin-bottom: 8px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background: rgba(255, 255, 255, 0.05);
-            color: #fff;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 14px;
-        }
-        .option:hover {
-            border-color: #4d96ff;
-            background: rgba(77, 150, 255, 0.1);
-        }
-        .option.selected {
-            border-color: #4d96ff;
-            background: rgba(77, 150, 255, 0.2);
-        }
         .result-card {
-            text-align: center;
-            padding: 20px;
+            text-align: left;
+            padding: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
         }
         .character-image {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            margin: 0 auto 20px;
+            width: 240px;
+            height: 516px;
+            border-radius: 12px 0 0 12px;
+            margin: 0;
             background: rgba(255, 255, 255, 0.1);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 60px;
-            border: 4px solid;
+            font-size: 48px;
+            border: none;
+            flex-shrink: 0;
+        }
+        .character-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px 0 0 12px;
+        }
+        .result-content {
+            flex: 1;
+            padding: 15px;
+        }
+        .result-header {
+            text-align: center;
+            margin-bottom: 15px;
         }
         .character-name {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 700;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
         .character-source {
             color: #a0a0a0;
-            font-size: 14px;
-            margin-bottom: 15px;
+            font-size: 12px;
+            margin-bottom: 8px;
         }
         .resonance-title {
             display: inline-block;
-            padding: 5px 15px;
+            padding: 3px 10px;
             background: linear-gradient(135deg, #4d96ff, #9b59b6);
             border-radius: 20px;
-            font-size: 14px;
-            margin-bottom: 20px;
+            font-size: 12px;
+        }
+        .score-display {
+            font-size: 36px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd93d, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 10px 0 5px;
+            text-align: center;
+        }
+        .score-label {
+            font-size: 11px;
+            color: #a0a0a0;
+            text-align: center;
+            margin-bottom: 10px;
         }
         .dimension-grid {
             display: grid;
@@ -291,13 +274,14 @@
             to { transform: rotate(360deg); }
         }
         .score-display {
-            font-size: 48px;
+            font-size: 36px;
             font-weight: 700;
             background: linear-gradient(135deg, #ffd93d, #ff6b6b);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin: 20px 0;
+            margin: 10px 0 5px;
+            text-align: center;
         }
         .hidden {
             display: none !important;
@@ -321,19 +305,118 @@
             color: #a0a0a0;
             margin-bottom: 15px;
         }
+        .question-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .question-text {
+            font-size: 17px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            text-align: left;
+        }
+        .option {
+            display: block;
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .option:hover {
+            border-color: #4d96ff;
+            background: rgba(77, 150, 255, 0.1);
+        }
+        .option.selected {
+            border-color: #4d96ff;
+            background: rgba(77, 150, 255, 0.2);
+        }
+        .nav-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .nav-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .nav-btn.prev {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        .nav-btn.prev:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .nav-btn.prev:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        .nav-btn.next {
+            background: linear-gradient(135deg, #4d96ff, #9b59b6);
+            color: #fff;
+        }
+        .nav-btn.next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(77, 150, 255, 0.3);
+        }
+        .nav-btn.next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .nav-btn.submit {
+            background: linear-gradient(135deg, #6bcb77, #4d96ff);
+        }
         .page-indicator {
             text-align: center;
             font-size: 13px;
             color: #a0a0a0;
             margin-bottom: 10px;
         }
-        .pagination-btns {
+        .dots-container {
             display: flex;
-            gap: 10px;
-            margin-top: 15px;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
         }
-        .pagination-btns .btn {
-            flex: 1;
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .dot.active {
+            background: #4d96ff;
+            transform: scale(1.3);
+        }
+        .dot.answered {
+            background: rgba(77, 150, 255, 0.5);
         }
     </style>
 </head>
@@ -361,12 +444,28 @@
                     <div class="progress-fill" id="progressFill"></div>
                 </div>
                 <div class="progress-text" id="progressText">已完成 0 / 33 题</div>
-                <div class="page-indicator" id="pageIndicator">第 1 / 7 页</div>
-                <div class="quiz-container" id="quizContainer"></div>
-                <div class="pagination-btns">
-                    <button class="btn btn-secondary" id="prevBtn" onclick="prevPage()" disabled>上一页</button>
-                    <button class="btn btn-primary" id="nextBtn" onclick="nextPage()">下一页</button>
+                <div class="dots-container" id="dotsContainer"></div>
+                <div class="page-indicator" id="pageIndicator">第 1 / 33 题</div>
+
+                <div class="question-card" id="questionCard">
+                    <div class="question-text" id="questionText"></div>
+                    <div id="optionsContainer"></div>
                 </div>
+
+                <div class="nav-container">
+                    <button class="nav-btn prev" id="prevBtn" onclick="prevQuestion()" disabled>
+                        ← 上一题
+                    </button>
+                    <button class="nav-btn next" id="nextBtn" onclick="nextQuestion()">
+                        下一题 →
+                    </button>
+                </div>
+                <button class="btn btn-secondary" onclick="backToStart()" style="margin-top: 15px;">
+                    ← 返回重新设置
+                </button>
+                <button class="btn btn-secondary" onclick="skipQuiz()" style="margin-top: 10px; opacity: 0.6;">
+                    跳过答题测试
+                </button>
             </div>
 
             <div id="step3" class="step">
@@ -386,224 +485,25 @@
         const CONFIG = {
             API_AVATAR_URL: '/api/analyze-avatar/',
             API_QUIZ_URL: '/api/analyze-quiz/',
-            STATIC_URL: '/static/'
+            QUESTIONS_URL: '/static/resources/questions.json'
         };
 
-        const QUESTIONS = [
-            { id: 1, dimensions: ["D1", "D3"], question: "🌧️ 深夜11点，你突然收到一条消息：「我现在很难受，但没事」。你会怎么做？", options: [
-                { text: "回复「睡了吗？可以打电话」，然后等着", scores: { D1: 1, D3: 4 }, tags: ["情感敏锐", "守候型"] },
-                { text: "直接打过去，不管对方说没事", scores: { D1: 4, D3: 3 }, tags: ["行动派", "强势关怀"] },
-                { text: "发一段话说「我在，想聊就说」，然后刷着手机等", scores: { D1: 2, D3: 3 }, tags: ["温和守护", "不善表达"] },
-                { text: "回复个「嗯」，觉得对方说没事就是没事", scores: { D1: 1, D3: 1 }, tags: ["边界感强", "情感钝感"] }
-            ]},
-            { id: 2, dimensions: ["D2", "D5"], question: "🗺️ 你和朋友在一座陌生城市迷路了，手机没信号，你会？", options: [
-                { text: "找最高的建筑物爬上去，俯瞰判断方向", scores: { D2: 3, D5: 4 }, tags: ["天马行空", "冒险直觉"] },
-                { text: "回忆来时的路，推算当前位置", scores: { D2: 4, D5: 2 }, tags: ["逻辑推演", "方向感强"] },
-                { text: "找当地人问路，用肢体语言沟通", scores: { D2: 2, D5: 3 }, tags: ["社交突破", "随机应变"] },
-                { text: "找个咖啡馆坐下来，等信号恢复", scores: { D2: 1, D5: 1 }, tags: ["稳定优先", "等待型"] }
-            ]},
-            { id: 3, dimensions: ["D4", "D3"], question: "🎭 你发现一个新认识的人在刻意表演「自己很开心」，你会？", options: [
-                { text: "装作没发现，配合他演下去", scores: { D4: 2, D3: 2 }, tags: ["社交智慧", "保护他人"] },
-                { text: "找个私下的时机悄悄问他还好吗", scores: { D4: 3, D3: 4 }, tags: ["细腻洞察", "主动靠近"] },
-                { text: "直接说「你好像不太开心？」", scores: { D4: 2, D3: 3 }, tags: ["直接坦诚", "情感直觉"] },
-                { text: "不确定自己的判断，什么都不做", scores: { D4: 1, D3: 2 }, tags: ["自我怀疑", "谨慎观察"] }
-            ]},
-            { id: 4, dimensions: ["D1", "D2"], question: "⚡ 你正在做一个重要决定，但信息还不够完整，截止时间快到了，你会？", options: [
-                { text: "基于现有信息立刻决定，错了再调整", scores: { D1: 4, D2: 2 }, tags: ["果断行动", "容错思维"] },
-                { text: "压缩时间快速收集最关键的缺失信息", scores: { D1: 3, D2: 4 }, tags: ["高效决策", "信息控"] },
-                { text: "选择风险最小的那个选项", scores: { D1: 1, D2: 3 }, tags: ["规避风险", "保守稳健"] },
-                { text: "要求延期，没把握不行动", scores: { D1: 1, D2: 2 }, tags: ["完美主义", "压力规避"] }
-            ]},
-            { id: 5, dimensions: ["D5", "D4"], question: "🎪 朋友让你负责策划一次聚会，你会做什么样的方案？", options: [
-                { text: "搞一个有主题剧情的沉浸式聚会，让大家扮演角色", scores: { D5: 4, D4: 3 }, tags: ["创造力爆棚", "氛围营造者"] },
-                { text: "找一个大家都没去过的地方，探索式聚会", scores: { D5: 3, D4: 4 }, tags: ["探索欲", "社交催化剂"] },
-                { text: "订好餐厅，安排好时间，确保每个人都舒适", scores: { D5: 1, D4: 3 }, tags: ["细心周到", "执行力强"] },
-                { text: "在群里发投票让大家自己决定", scores: { D5: 1, D4: 2 }, tags: ["民主型", "不愿主导"] }
-            ]},
-            { id: 6, dimensions: ["D3", "D5"], question: "🌌 如果你的心情可以变成一种天气，今天大概是？", options: [
-                { text: "晴天，有点热，偶尔烦躁", scores: { D3: 2, D5: 2 }, tags: ["务实现实", "情绪稳定"] },
-                { text: "阴天，说不上难受，就是有点压抑", scores: { D3: 3, D5: 3 }, tags: ["敏感内敛", "情绪丰富"] },
-                { text: "雷阵雨，来得快去得快，哭完就好了", scores: { D3: 4, D5: 2 }, tags: ["情绪直接", "恢复力强"] },
-                { text: "极光——你说不清楚，但它很美", scores: { D3: 3, D5: 4 }, tags: ["感性浪漫", "内心世界丰富"] }
-            ]},
-            { id: 7, dimensions: ["D1", "D4"], question: "🔥 你们团队负责的项目眼看要搞砸，但没人愿意站出来，你会？", options: [
-                { text: "站出来接手，不管别人怎么看", scores: { D1: 4, D4: 3 }, tags: ["责任感", "天然领袖"] },
-                { text: "私下推动最有能力的人站出来", scores: { D1: 2, D4: 4 }, tags: ["幕后推手", "识人善用"] },
-                { text: "说出你观察到的问题，但不主动接手", scores: { D1: 2, D4: 2 }, tags: ["理性旁观", "边界清晰"] },
-                { text: "沉默地把自己负责的部分做好", scores: { D1: 1, D4: 1 }, tags: ["独善其身", "低调务实"] }
-            ]},
-            { id: 8, dimensions: ["D2", "D3"], question: "📖 你正在读一本书，越读越发现它描述的「坏人」其实有他的道理，你会？", options: [
-                { text: "感到不安，你不希望自己开始同情反派", scores: { D2: 2, D3: 3 }, tags: ["道德感强", "情绪冲突"] },
-                { text: "继续分析，坏人的逻辑往往最能揭露现实", scores: { D2: 4, D3: 2 }, tags: ["冷静分析", "理性探索"] },
-                { text: "觉得这个作者很厉害，能写出这种复杂性", scores: { D2: 3, D3: 3 }, tags: ["审美敏感", "欣赏复杂"] },
-                { text: "把这段分享给朋友，想听听他们怎么想", scores: { D2: 2, D3: 4 }, tags: ["共鸣渴望", "情感分享"] }
-            ]},
-            { id: 9, dimensions: ["D5", "D1"], question: "🛸 你脑子里有一个「没人做过的好主意」，但实现它需要花掉你6个月，你会？", options: [
-                { text: "立刻开始，想到就做，6个月很快", scores: { D5: 3, D1: 4 }, tags: ["冲劲十足", "理想主义"] },
-                { text: "先做一个最小版本验证，再决定是否全力投入", scores: { D5: 4, D1: 3 }, tags: ["创造+理性", "实验思维"] },
-                { text: "把想法记下来，等合适时机再说", scores: { D5: 3, D1: 1 }, tags: ["创意丰富", "执行力弱"] },
-                { text: "找人合作，一个人很难坚持", scores: { D5: 2, D1: 2 }, tags: ["务实协作", "自知之明"] }
-            ]},
-            { id: 10, dimensions: ["D4", "D2"], question: "🎯 你发现一个认识的人正在传播一个错误信息，你会？", options: [
-                { text: "直接公开纠正，不管尴不尴尬", scores: { D4: 2, D2: 4 }, tags: ["真相优先", "直接型"] },
-                { text: "私信告诉他，给他台阶下", scores: { D4: 4, D2: 3 }, tags: ["高情商纠错", "顾全大局"] },
-                { text: "不说，但在心里默默给他扣了分", scores: { D4: 1, D2: 2 }, tags: ["沉默评判", "避免冲突"] },
-                { text: "要看错误有多严重，小错误就算了", scores: { D4: 2, D2: 2 }, tags: ["灵活判断", "不较真"] }
-            ]},
-            { id: 11, dimensions: ["D3", "D4"], question: "🪞 你在一次聚会上说了一个笑话，没人笑，现场沉默了3秒，你会？", options: [
-                { text: "自己先笑，然后说「好吧这个笑话只有我觉得好笑」", scores: { D3: 2, D4: 4 }, tags: ["自嘲解围", "社交高手"] },
-                { text: "内心暗暗尴尬，但面上若无其事地转移话题", scores: { D3: 3, D4: 3 }, tags: ["外冷内热", "掩饰型"] },
-                { text: "事后反复回想，晚上睡觉还在想这件事", scores: { D3: 4, D4: 1 }, tags: ["高度敏感", "反刍型"] },
-                { text: "真的没放在心上，下一秒就忘了", scores: { D3: 1, D4: 3 }, tags: ["钝感力强", "自我稳定"] }
-            ]},
-            { id: 12, dimensions: ["D2", "D1"], question: "🧪 你喜欢哪种解决问题的方式？", options: [
-                { text: "先弄清楚问题的本质，再想解法", scores: { D2: 4, D1: 2 }, tags: ["本质思考", "慢热型"] },
-                { text: "边做边想，在实践中找到方向", scores: { D2: 2, D1: 4 }, tags: ["实战派", "经验学习"] },
-                { text: "找到做过类似事情的人，学习他们的方法", scores: { D2: 3, D1: 2 }, tags: ["借鉴智慧", "谦逊学习"] },
-                { text: "拆解成小步骤，逐一击破", scores: { D2: 3, D1: 3 }, tags: ["结构化思维", "稳扎稳打"] }
-            ]},
-            { id: 13, dimensions: ["D5", "D3"], question: "🎵 你一个人在家，突然某首歌让你鼻酸，你会？", options: [
-                { text: "单曲循环，彻底沉进去", scores: { D5: 3, D3: 4 }, tags: ["情感沉浸", "内向感性"] },
-                { text: "把歌发给某个人，什么都不说", scores: { D5: 4, D3: 3 }, tags: ["含蓄表达", "情感传递"] },
-                { text: "想了一下为什么会感动，然后去做别的事", scores: { D5: 2, D3: 2 }, tags: ["理性情感", "自我观察"] },
-                { text: "拿起笔或手机，把这种感觉记下来", scores: { D5: 4, D3: 4 }, tags: ["创作冲动", "情感表达者"] }
-            ]},
-            { id: 14, dimensions: ["D1", "D5"], question: "🌱 你理想中的「最好的自己」是什么样的？", options: [
-                { text: "能说到做到，言出必行的人", scores: { D1: 4, D5: 2 }, tags: ["执行力信仰", "目标导向"] },
-                { text: "能做出让人眼前一亮的作品的人", scores: { D1: 2, D5: 4 }, tags: ["创作渴望", "留下印记"] },
-                { text: "能真正理解并帮助他人的人", scores: { D1: 2, D5: 3 }, tags: ["利他主义", "情感使命"] },
-                { text: "能把复杂的事情想清楚、说明白的人", scores: { D1: 3, D5: 3 }, tags: ["清晰思考", "影响力渴望"] }
-            ]},
-            { id: 15, dimensions: ["D1", "D2", "D3", "D4", "D5"], question: "🌠 如果你在一个架空世界里，你最想扮演哪种存在？", options: [
-                { text: "站在最前线的战士，用身体守护背后的人", scores: { D1: 4, D2: 1, D3: 3, D4: 2, D5: 1 }, tags: ["守护者", "前线英雄", "牺牲精神"] },
-                { text: "隐于幕后的谋士，掌控全局却不显露", scores: { D1: 1, D2: 4, D3: 2, D4: 2, D5: 3 }, tags: ["棋局掌控者", "智慧至上", "神秘感"] },
-                { text: "游历四方的旅人，连接不同的人和故事", scores: { D1: 3, D2: 2, D3: 3, D4: 4, D5: 3 }, tags: ["自由灵魂", "故事收集者", "连接者"] },
-                { text: "创造世界规则的神明或魔法师", scores: { D1: 2, D2: 3, D3: 2, D4: 1, D5: 4 }, tags: ["创世者", "规则制定者", "孤独强者"] }
-            ]},
-            { id: 16, dimensions: ["D2", "D1"], question: "📡 你订阅了很多感兴趣的内容，但总是存着「以后看」，你怎么看待这件事？", options: [
-                { text: "这说明我的好奇心远大于我的执行力，我接受", scores: { D2: 3, D1: 1 }, tags: ["自知之明", "好奇心旺盛"] },
-                { text: "我会定期清理，强迫自己消化完再收藏新的", scores: { D2: 2, D1: 3 }, tags: ["自律型", "系统管理"] },
-                { text: "那些「以后看」其实从没打算看，只是一种焦虑的安慰", scores: { D2: 4, D1: 1 }, tags: ["自我洞察", "行动拖延"] },
-                { text: "不存这些，感兴趣就马上看完", scores: { D2: 2, D1: 4 }, tags: ["即时行动", "不囤积"] }
-            ]},
-            { id: 17, dimensions: ["D3", "D5"], question: "🌃 你独自走在深夜的街道上，路灯把影子拉得很长，你在想什么？", options: [
-                { text: "什么都没想，就感受着这种安静", scores: { D3: 2, D5: 3 }, tags: ["当下感知", "内敛平静"] },
-                { text: "脑子里在自动续写一个故事或画面", scores: { D3: 3, D5: 4 }, tags: ["内心世界丰富", "创作者思维"] },
-                { text: "想起某个人，某句话，某件没说完的事", scores: { D3: 4, D5: 2 }, tags: ["情感记忆型", "深情"] },
-                { text: "在规划明天要做的事", scores: { D3: 1, D5: 1 }, tags: ["务实现实", "计划导向"] }
-            ]},
-            { id: 18, dimensions: ["D4", "D1"], question: "🚪 你认识的人里有一个「大家都喜欢但你觉得有点问题」的人，你会？", options: [
-                { text: "私下观察，收集更多证据再判断", scores: { D4: 2, D1: 1 }, tags: ["谨慎观察", "不轻易下判断"] },
-                { text: "直接和那个人正面交流，看他如何回应", scores: { D4: 3, D1: 4 }, tags: ["正面交锋", "诚实勇敢"] },
-                { text: "告诉你信任的朋友，听听他们的看法", scores: { D4: 3, D1: 2 }, tags: ["求证型", "重视关系"] },
-                { text: "保持距离，不说破，圈子那么大犯不上", scores: { D4: 1, D1: 2 }, tags: ["边界感强", "不惹麻烦"] }
-            ]},
-            { id: 19, dimensions: ["D5", "D2"], question: "🔮 如果可以选择一种「超能力」，你会选哪个？", options: [
-                { text: "预知未来——哪怕只能看到三天后", scores: { D5: 2, D2: 4 }, tags: ["信息控", "规避不确定性"] },
-                { text: "瞬间移动——随时去任何想去的地方", scores: { D5: 3, D2: 1 }, tags: ["自由渴望", "行动至上"] },
-                { text: "让创造的任何东西都能变成现实", scores: { D5: 4, D2: 3 }, tags: ["创世欲望", "表达冲动"] },
-                { text: "读懂任何人的心理状态（不是读心术，是深度共情）", scores: { D5: 3, D2: 3 }, tags: ["连接渴望", "情感洞察"] }
-            ]},
-            { id: 20, dimensions: ["D3", "D4"], question: "💌 你收到一条来自久未联系的老朋友的消息：「最近还好吗，想你了」，你会？", options: [
-                { text: "心里很暖，立刻回复，聊了两个小时", scores: { D3: 4, D4: 4 }, tags: ["情感回应强", "珍视连结"] },
-                { text: "回复「还好」，然后问对方近况，把话题引到他那边", scores: { D3: 2, D4: 3 }, tags: ["内敛含蓄", "关注他人"] },
-                { text: "看到消息很感动，但迟迟没回，最后发了个表情", scores: { D3: 4, D4: 1 }, tags: ["高感受低表达", "社交惰性"] },
-                { text: "提议约出来见面，文字太难表达", scores: { D3: 3, D4: 4 }, tags: ["行动型情感", "重视真实互动"] }
-            ]},
-            { id: 21, dimensions: ["D1", "D3"], question: "⚖️ 你的一个好朋友做了一件你认为很错的事，你会？", options: [
-                { text: "立刻说出来，朋友就是要说真话的", scores: { D1: 4, D3: 3 }, tags: ["直言不讳", "真诚型友谊"] },
-                { text: "等他自己意识到，你不想伤害他", scores: { D1: 1, D3: 4 }, tags: ["保护优先", "被动等待"] },
-                { text: "找合适的时机委婉提出", scores: { D1: 2, D3: 3 }, tags: ["情商高", "有技巧的诚实"] },
-                { text: "帮他善后，但内心记住了这件事", scores: { D1: 3, D3: 2 }, tags: ["行动型关怀", "内心保留"] }
-            ]},
-            { id: 22, dimensions: ["D2", "D4"], question: "🎲 你加入了一个新群体，发现里面有一套不成文的规则，你会？", options: [
-                { text: "先观察一段时间，搞清楚规则再参与", scores: { D2: 4, D4: 2 }, tags: ["策略性融入", "观察者"] },
-                { text: "直接问「这里有什么我需要知道的吗」", scores: { D2: 2, D4: 4 }, tags: ["直接坦诚", "快速融入"] },
-                { text: "照常做自己，规则不影响我就随它", scores: { D2: 1, D4: 2 }, tags: ["独立性强", "不迎合"] },
-                { text: "找一个看起来资深的人私下打听", scores: { D2: 3, D4: 3 }, tags: ["社交智慧", "借力型"] }
-            ]},
-            { id: 23, dimensions: ["D5", "D3"], question: "🖼️ 你看到一幅画，你完全不懂艺术，但它让你停下来了，你会怎么做？", options: [
-                { text: "站在那里很久，想弄清楚为什么它能打动你", scores: { D5: 3, D3: 4 }, tags: ["情感追溯", "深度感知"] },
-                { text: "拍下来，发给一个你觉得他会懂的人", scores: { D5: 4, D3: 3 }, tags: ["情感传递", "共鸣分享"] },
-                { text: "去查这个作者是谁，了解他的创作背景", scores: { D5: 2, D3: 2 }, tags: ["知识探索", "理性理解"] },
-                { text: "让那种感觉停留一会儿，不想打破它", scores: { D5: 3, D3: 4 }, tags: ["审美共鸣", "内敛感性"] }
-            ]},
-            { id: 24, dimensions: ["D1", "D5"], question: "🧱 你有一个想做的事，但它需要你先学会一个完全陌生的技能，你会？", options: [
-                { text: "边做边学，做一半不会了再查", scores: { D1: 4, D5: 3 }, tags: ["实战学习", "不怕试错"] },
-                { text: "先花时间系统学好再开始做", scores: { D1: 2, D5: 2 }, tags: ["完备准备", "谨慎启动"] },
-                { text: "把技能部分外包或找人合作，自己做擅长的", scores: { D1: 3, D5: 4 }, tags: ["聚焦创造", "资源整合"] },
-                { text: "重新设计方案，绕开这个技能门槛", scores: { D1: 2, D5: 4 }, tags: ["创意变通", "另辟蹊径"] }
-            ]},
-            { id: 25, dimensions: ["D4", "D2"], question: "🗣️ 你和一个强烈反对你观点的人争论，你说了一句让对方哑口无言的话，你会？", options: [
-                { text: "乘胜追击，把所有漏洞都指出来", scores: { D4: 1, D2: 4 }, tags: ["逻辑制胜", "不留情面"] },
-                { text: "点到为止，让他自己消化", scores: { D4: 3, D2: 3 }, tags: ["情商辩论", "适度克制"] },
-                { text: "心里爽，但主动给他找台阶下", scores: { D4: 4, D2: 3 }, tags: ["赢得关系", "社交成熟"] },
-                { text: "不太在意赢没赢，更感兴趣的是他为什么这么想", scores: { D4: 2, D2: 4 }, tags: ["思维探索", "超越对错"] }
-            ]},
-            { id: 26, dimensions: ["D3", "D1"], question: "🌊 你最近压力很大，但没有人知道，你会怎么处理？", options: [
-                { text: "找一个信任的人倾诉，说出来就好多了", scores: { D3: 4, D1: 2 }, tags: ["情感外放型", "依赖关系"] },
-                { text: "一个人消化，做点别的事转移注意力", scores: { D3: 2, D1: 3 }, tags: ["独立承压", "行动转移"] },
-                { text: "把压力转化成动力，让它推着你跑", scores: { D3: 1, D1: 4 }, tags: ["压力驱动", "强者心态"] },
-                { text: "允许自己难受一段时间，不急着解决", scores: { D3: 3, D1: 1 }, tags: ["情绪接纳", "慢节奏"] }
-            ]},
-            { id: 27, dimensions: ["D5", "D4"], question: "🎬 你被邀请参加一个即兴表演游戏，没有剧本，全靠现场发挥，你会？", options: [
-                { text: "兴奋！这种不确定性正是你喜欢的", scores: { D5: 4, D4: 4 }, tags: ["即兴天才", "舞台感强"] },
-                { text: "有点紧张但愿意试，先跟着别人走走看", scores: { D5: 2, D4: 3 }, tags: ["适应型参与", "观察跟随"] },
-                { text: "在脑子里快速构建一个角色设定再上场", scores: { D5: 4, D4: 2 }, tags: ["创作型准备", "独立构建"] },
-                { text: "找个不太显眼的角色，不拖后腿就好", scores: { D5: 1, D4: 2 }, tags: ["低存在感", "不爱出风头"] }
-            ]},
-            { id: 28, dimensions: ["D2", "D5"], question: "🔬 你接到一个没有标准答案的复杂问题，你的第一反应是？", options: [
-                { text: "先把问题本身拆解，看它到底在问什么", scores: { D2: 4, D5: 2 }, tags: ["元认知", "问题分析者"] },
-                { text: "联想到以前见过的类似情况，尝试迁移", scores: { D2: 3, D5: 3 }, tags: ["经验迁移", "模式识别"] },
-                { text: "先随便想几个方向，看哪个感觉对", scores: { D2: 1, D5: 4 }, tags: ["直觉驱动", "发散思维"] },
-                { text: "把它当作一个有趣的谜题，越复杂越好玩", scores: { D2: 4, D5: 4 }, tags: ["智识好奇心", "喜欢挑战"] }
-            ]},
-            { id: 29, dimensions: ["D4", "D3"], question: "🤝 你帮了某人一个大忙，但他没有表示感谢，你会？", options: [
-                { text: "不在乎，帮人不是为了感谢", scores: { D4: 2, D3: 1 }, tags: ["无私付出", "不求回报"] },
-                { text: "心里有点失落，但不会说出来", scores: { D4: 2, D3: 3 }, tags: ["压抑情绪", "隐忍型"] },
-                { text: "下次不会那么主动帮他了", scores: { D4: 1, D3: 2 }, tags: ["关系计算", "经验学习"] },
-                { text: "直接问他「你还好吗，那件事有没有帮上忙」", scores: { D4: 4, D3: 3 }, tags: ["主动确认", "开放沟通"] }
-            ]},
-            { id: 30, dimensions: ["D1", "D2"], question: "🏔️ 你在攀爬一座山，走到一半发现路标消失了，你会？", options: [
-                { text: "凭感觉继续往上，山顶方向不会错", scores: { D1: 4, D2: 1 }, tags: ["直觉行动", "盲目自信"] },
-                { text: "用太阳/地形判断方位，重建路径", scores: { D1: 3, D2: 4 }, tags: ["理性判断", "野外生存感"] },
-                { text: "退回到最后一个路标，重新选择", scores: { D1: 1, D2: 3 }, tags: ["谨慎回溯", "不冒险"] },
-                { text: "把位置分享给别人，做好保险措施再继续", scores: { D1: 2, D2: 3 }, tags: ["风险管理", "借助外力"] }
-            ]},
-            { id: 31, dimensions: ["D1", "D2", "D3", "D4", "D5"], question: "💎 如果只能留下一样东西，你会选？", options: [
-                { text: "一段真实的记忆，某个你最想永远记住的瞬间", scores: { D1: 1, D2: 2, D3: 4, D4: 2, D5: 3 }, tags: ["情感至上", "珍视过去", "感性"] },
-                { text: "一种能力，让你在任何地方都能生存下去", scores: { D1: 4, D2: 3, D3: 1, D4: 2, D5: 2 }, tags: ["独立生存", "实力本位", "孤独感"] },
-                { text: "一个真正理解你的人", scores: { D1: 1, D2: 2, D3: 4, D4: 4, D5: 2 }, tags: ["被理解渴望", "关系核心", "深情"] },
-                { text: "一个未完成的作品，你想带着它继续", scores: { D1: 3, D2: 3, D3: 2, D4: 1, D5: 4 }, tags: ["创作使命感", "留下印记", "创造驱动"] }
-            ]},
-            { id: 32, dimensions: ["D5", "D1"], question: "🌙 你做了一个非常清晰的梦，醒来后你会？", options: [
-                { text: "立刻记录下来，怕忘掉细节", scores: { D5: 4, D1: 3 }, tags: ["创作本能", "保存意识"] },
-                { text: "在脑子里玩味一会儿，然后开始新的一天", scores: { D5: 3, D1: 2 }, tags: ["内在生活丰富", "过渡型"] },
-                { text: "分析它想告诉你什么", scores: { D5: 2, D1: 1 }, tags: ["内省型", "寻找意义"] },
-                { text: "起床，梦就是梦", scores: { D5: 1, D1: 4 }, tags: ["现实导向", "行动优先"] }
-            ]},
-            { id: 33, dimensions: ["D1", "D2", "D3", "D4", "D5"], question: "🌏 你认为「真正强大的人」是什么样的？", options: [
-                { text: "在最难的处境里，还能为他人留出空间的人", scores: { D1: 2, D2: 2, D3: 4, D4: 3, D5: 2 }, tags: ["利他型强者", "温柔坚韧", "包容力"] },
-                { text: "看清一切真相，但依然选择相信美好的人", scores: { D1: 2, D2: 4, D3: 3, D4: 2, D5: 3 }, tags: ["清醒浪漫主义", "智慧善良", "不妥协"] },
-                { text: "把想做的事都做了，不管别人怎么看的人", scores: { D1: 4, D2: 2, D3: 1, D4: 2, D5: 4 }, tags: ["自我实现型", "不顾眼光", "行动勇气"] },
-                { text: "能让身边的人变得更好的人", scores: { D1: 3, D2: 3, D3: 3, D4: 4, D5: 3 }, tags: ["影响力型", "成就他人", "领袖感"] }
-            ]}
-        ];
-
-        const PAGE_CONFIG = {
-            questionsPerPage: 5,
-            totalQuestions: 33,
-            get totalPages() {
-                return Math.ceil(this.totalQuestions / this.questionsPerPage);
-            }
-        };
-
+        let QUESTIONS = [];
         let avatarFile = null;
-        let avatarBase64 = null;
         let nickname = '';
         let baseScoreData = null;
         let userAnswers = [];
-        let currentPage = 0;
+        let currentQuestionIndex = 0;
+
+        async function loadQuestions() {
+            try {
+                const response = await fetch(CONFIG.QUESTIONS_URL);
+                QUESTIONS = await response.json();
+            } catch (error) {
+                console.error('Failed to load questions:', error);
+                QUESTIONS = [];
+            }
+        }
 
         document.getElementById('avatarInput').addEventListener('change', function(e) {
             const file = e.target.files[0];
@@ -613,10 +513,10 @@
                 reader.onload = function(ev) {
                     document.getElementById('avatarPreview').innerHTML =
                         '<img src="' + ev.target.result + '" alt="avatar">';
-                    avatarBase64 = ev.target.result;
                 };
                 reader.readAsDataURL(file);
             }
+            updateStartButton();
         });
 
         document.getElementById('nicknameInput').addEventListener('input', function(e) {
@@ -631,112 +531,220 @@
 
         async function startQuiz() {
             if (!avatarFile || nickname.length < 2) return;
-            currentPage = 0;
+
+            await loadQuestions();
+            currentQuestionIndex = 0;
             userAnswers = [];
+            renderDots();
+            renderQuestion();
             showStep(2);
-            renderQuizPage();
         }
 
-        function getQuestionsForPage(pageIndex) {
-            const start = pageIndex * PAGE_CONFIG.questionsPerPage;
-            const end = Math.min(start + PAGE_CONFIG.questionsPerPage, QUESTIONS.length);
-            return QUESTIONS.slice(start, end);
+        function renderDots() {
+            const container = document.getElementById('dotsContainer');
+            container.innerHTML = QUESTIONS.map((_, i) =>
+                `<div class="dot" id="dot-${i}" onclick="jumpToQuestion(${i})"></div>`
+            ).join('');
+            updateDots();
         }
 
-        function updateProgress() {
-            const answeredCount = userAnswers.length;
-            const progressPercent = (answeredCount / PAGE_CONFIG.totalQuestions) * 100;
-            document.getElementById('progressFill').style.width = progressPercent + '%';
-            document.getElementById('progressText').textContent = `已完成 ${answeredCount} / ${PAGE_CONFIG.totalQuestions} 题`;
-            document.getElementById('pageIndicator').textContent = `第 ${currentPage + 1} / ${PAGE_CONFIG.totalPages} 页`;
-
-            const prevBtn = document.getElementById('prevBtn');
-            const nextBtn = document.getElementById('nextBtn');
-            prevBtn.disabled = currentPage === 0;
-
-            if (currentPage === PAGE_CONFIG.totalPages - 1) {
-                nextBtn.textContent = '提交答案';
-                nextBtn.disabled = userAnswers.length < PAGE_CONFIG.totalQuestions;
-            } else {
-                nextBtn.textContent = '下一页';
-                nextBtn.disabled = false;
-            }
-        }
-
-        function renderQuizPage() {
-            const container = document.getElementById('quizContainer');
-            const pageQuestions = getQuestionsForPage(currentPage);
-
-            container.innerHTML = pageQuestions.map(q => `
-                <div class="question" id="question-${q.id}">
-                    <div class="question-title">第${q.id}题</div>
-                    <div class="question-text">${q.question}</div>
-                    ${q.options.map((opt, idx) => `
-                        <button class="option ${userAnswers.find(a => a.question_id === q.id) ? (userAnswers.find(a => a.question_id === q.id).selected_option === opt.text ? 'selected' : '') : ''}" onclick="selectOption(${q.id}, ${idx}, this)">
-                            ${opt.text}
-                        </button>
-                    `).join('')}
-                </div>
-            `).join('');
-
-            updateProgress();
-        }
-
-        function selectOption(questionId, optionIndex, element) {
-            const question = QUESTIONS.find(q => q.id === questionId);
-            const questionEl = document.getElementById(`question-${questionId}`);
-            const wasSelected = element.classList.contains('selected');
-
-            questionEl.querySelectorAll('.option').forEach(btn => btn.classList.remove('selected'));
-
-            if (wasSelected) {
-                userAnswers = userAnswers.filter(a => a.question_id !== questionId);
-            } else {
-                element.classList.add('selected');
-                const option = question.options[optionIndex];
-
-                const existingIndex = userAnswers.findIndex(a => a.question_id === questionId);
-                if (existingIndex >= 0) {
-                    userAnswers[existingIndex] = {
-                        question_id: questionId,
-                        question_text: question.question,
-                        selected_option: option.text,
-                        scores: option.scores,
-                        tags: option.tags
-                    };
-                } else {
-                    userAnswers.push({
-                        question_id: questionId,
-                        question_text: question.question,
-                        selected_option: option.text,
-                        scores: option.scores,
-                        tags: option.tags
-                    });
+        function updateDots() {
+            QUESTIONS.forEach((_, i) => {
+                const dot = document.getElementById(`dot-${i}`);
+                dot.classList.remove('active', 'answered');
+                if (i === currentQuestionIndex) {
+                    dot.classList.add('active');
+                } else if (userAnswers.some(a => a.question_id === QUESTIONS[i].id)) {
+                    dot.classList.add('answered');
                 }
-            }
-
-            updateProgress();
+            });
         }
 
-        function nextPage() {
-            if (currentPage < PAGE_CONFIG.totalPages - 1) {
-                currentPage++;
-                renderQuizPage();
+        function renderQuestion() {
+            const q = QUESTIONS[currentQuestionIndex];
+            const answered = userAnswers.find(a => a.question_id === q.id);
+
+            document.getElementById('questionText').textContent = q.question;
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = q.options.map((opt, idx) => {
+                const isSelected = answered && answered.selected_option === opt.text;
+                return `<button class="option ${isSelected ? 'selected' : ''}" onclick="selectOption(${idx})">${opt.text}</button>`;
+            }).join('');
+
+            const answeredCount = userAnswers.length;
+            const progressPercent = (answeredCount / QUESTIONS.length) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+            document.getElementById('progressText').textContent = `已完成 ${answeredCount} / ${QUESTIONS.length} 题`;
+            document.getElementById('pageIndicator').textContent = `第 ${currentQuestionIndex + 1} / ${QUESTIONS.length} 题`;
+
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+
+            const nextBtn = document.getElementById('nextBtn');
+            const isCurrentAnswered = !!answered;
+
+            if (!isCurrentAnswered) {
+                nextBtn.disabled = true;
+                nextBtn.textContent = '请先选择答案';
+                nextBtn.classList.remove('submit');
+                nextBtn.classList.add('next');
+            } else if (currentQuestionIndex === QUESTIONS.length - 1) {
+                nextBtn.disabled = false;
+                nextBtn.textContent = '提交答案';
+                nextBtn.classList.add('submit');
+                nextBtn.classList.remove('next');
+            } else {
+                nextBtn.disabled = false;
+                nextBtn.textContent = '下一题 →';
+                nextBtn.classList.remove('submit');
+                nextBtn.classList.add('next');
+            }
+
+            updateDots();
+        }
+
+        function selectOption(optionIndex) {
+            const q = QUESTIONS[currentQuestionIndex];
+            const opt = q.options[optionIndex];
+
+            const existingIndex = userAnswers.findIndex(a => a.question_id === q.id);
+            const answerData = {
+                question_id: q.id,
+                question_text: q.question,
+                selected_option: opt.text,
+                scores: opt.scores,
+                tags: opt.tags
+            };
+
+            if (existingIndex >= 0) {
+                userAnswers[existingIndex] = answerData;
+            } else {
+                userAnswers.push(answerData);
+            }
+
+            document.querySelectorAll('.option').forEach((btn, idx) => {
+                btn.classList.toggle('selected', idx === optionIndex);
+            });
+
+            const answeredCount = userAnswers.length;
+            const progressPercent = (answeredCount / QUESTIONS.length) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+            document.getElementById('progressText').textContent = `已完成 ${answeredCount} / ${QUESTIONS.length} 题`;
+
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentQuestionIndex === QUESTIONS.length - 1) {
+                nextBtn.disabled = false;
+                nextBtn.textContent = '提交答案';
+                nextBtn.classList.add('submit');
+                nextBtn.classList.remove('next');
+            } else {
+                nextBtn.disabled = false;
+                nextBtn.textContent = '下一题 →';
+                nextBtn.classList.remove('submit');
+                nextBtn.classList.add('next');
+            }
+
+            updateDots();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < QUESTIONS.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
             } else {
                 submitQuiz();
             }
         }
 
-        function prevPage() {
-            if (currentPage > 0) {
-                currentPage--;
-                renderQuizPage();
+        function jumpToQuestion(index) {
+            currentQuestionIndex = index;
+            renderQuestion();
+        }
+
+        function backToStart() {
+            if (!confirm('确定要返回重新设置吗？当前答题进度将会丢失。')) {
+                return;
+            }
+            restartQuiz();
+        }
+
+        function skipQuiz() {
+            if (!confirm('确定要跳过答题测试吗？将直接使用头像分析结果生成卡片。')) {
+                return;
+            }
+            submitWithEmptyAnswers();
+        }
+
+        async function submitWithEmptyAnswers() {
+            showStep(3);
+
+            try {
+                const formData = new FormData();
+                formData.append('avatar', avatarFile);
+                formData.append('nickname', nickname);
+
+                const avatarRes = await fetch(CONFIG.API_AVATAR_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!avatarRes.ok) {
+                    throw new Error('头像分析失败');
+                }
+
+                const avatarData = await avatarRes.json();
+
+                if (!avatarData.success) {
+                    throw new Error(avatarData.error || '头像分析失败');
+                }
+
+                baseScoreData = avatarData.data;
+
+                const quizRes = await fetch(CONFIG.API_QUIZ_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        nickname: nickname,
+                        base_score: baseScoreData.total_base_score,
+                        avatar_analysis: baseScoreData.avatar_analysis,
+                        nickname_analysis: baseScoreData.nickname_analysis,
+                        first_impression: baseScoreData.first_impression,
+                        answers: []
+                    })
+                });
+
+                if (!quizRes.ok) {
+                    throw new Error('答题分析失败');
+                }
+
+                const quizData = await quizRes.json();
+
+                if (!quizData.success) {
+                    throw new Error(quizData.error || '答题分析失败');
+                }
+
+                renderResult(quizData.data, baseScoreData);
+                showStep(4);
+
+            } catch (error) {
+                alert('分析失败: ' + error.message);
+                showStep(2);
             }
         }
 
         async function submitQuiz() {
-            if (userAnswers.length < PAGE_CONFIG.totalQuestions) {
-                alert('请完成所有题目');
+            const unanswered = QUESTIONS.length - userAnswers.length;
+            if (unanswered > 0) {
+                alert(`还有 ${unanswered} 道题未回答，请完成所有题目`);
                 return;
             }
 
@@ -801,46 +809,54 @@
         function renderResult(data, baseData) {
             const container = document.getElementById('resultCard');
 
+            const charImagePath = data.selected_character_image || '/static/resources/images/placeholder.png';
+            const charName = data.selected_character_name || data.selected_character_id;
+
             container.innerHTML = `
-                <div class="character-image" id="charImage" style="border-color: #ff6b35;">
-                    ?
+                <div class="character-image" id="charImage">
+                    <img src="${charImagePath}" alt="${charName}" onerror="this.parentElement.innerHTML='?'">
                 </div>
-                <div class="character-name">${data.selected_character_id.replace('char_', '角色#')}</div>
-                <div class="character-source" id="charSource"></div>
-                <div class="resonance-title">${data.resonance_title}</div>
+                <div class="result-content">
+                    <div class="result-header">
+                        <div class="character-name">${charName}</div>
+                        <div class="character-source" id="charSource">${data.selected_character_source || ''}</div>
+                        <div class="resonance-title">${data.resonance_title}</div>
+                        <div class="score-display">${data.total_score}分</div>
+                        <div class="score-label">综合测定分</div>
+                    </div>
+                    <div class="dimension-grid">
+                        <div class="dimension-item">
+                            <div class="dimension-label">行动力 D1</div>
+                            <div class="dimension-value">${data.dimensions.D1}</div>
+                        </div>
+                        <div class="dimension-item">
+                            <div class="dimension-label">智慧力 D2</div>
+                            <div class="dimension-value">${data.dimensions.D2}</div>
+                        </div>
+                        <div class="dimension-item">
+                            <div class="dimension-label">情感力 D3</div>
+                            <div class="dimension-value">${data.dimensions.D3}</div>
+                        </div>
+                        <div class="dimension-item">
+                            <div class="dimension-label">社交力 D4</div>
+                            <div class="dimension-value">${data.dimensions.D4}</div>
+                        </div>
+                        <div class="dimension-item" style="grid-column: span 2;">
+                            <div class="dimension-label">创造力 D5</div>
+                            <div class="dimension-value">${data.dimensions.D5}</div>
+                        </div>
+                    </div>
 
-                <div class="score-display">${data.total_score}分</div>
+                    <div class="overall-comment">${data.overall_comment}</div>
 
-                <div class="dimension-grid">
-                    <div class="dimension-item">
-                        <div class="dimension-label">行动力 D1</div>
-                        <div class="dimension-value">${data.dimensions.D1}/12</div>
-                    </div>
-                    <div class="dimension-item">
-                        <div class="dimension-label">智慧力 D2</div>
-                        <div class="dimension-value">${data.dimensions.D2}/12</div>
-                    </div>
-                    <div class="dimension-item">
-                        <div class="dimension-label">情感力 D3</div>
-                        <div class="dimension-value">${data.dimensions.D3}/12</div>
-                    </div>
-                    <div class="dimension-item">
-                        <div class="dimension-label">社交力 D4</div>
-                        <div class="dimension-value">${data.dimensions.D4}/12</div>
-                    </div>
-                    <div class="dimension-item" style="grid-column: span 2;">
-                        <div class="dimension-label">创造力 D5</div>
-                        <div class="dimension-value">${data.dimensions.D5}/12</div>
+                    ${data.character_quote ? `<div class="char-quote">"${data.character_quote}"</div>` : ''}
+                    ${data.hidden_trait ? `<div class="hidden-trait">${data.hidden_trait}</div>` : ''}
+
+                    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                        <button class="btn btn-secondary" style="width: auto; padding: 10px 20px; font-size: 14px;" onclick="restartQuiz()">重新测定</button>
+                        <button class="btn btn-secondary" style="width: auto; padding: 10px 20px; font-size: 14px;" onclick="downloadCard()">下载共鸣卡片</button>
                     </div>
                 </div>
-
-                <div class="overall-comment">${data.overall_comment}</div>
-
-                ${data.character_quote ? `<div class="char-quote">"${data.character_quote}"</div>` : ''}
-                ${data.hidden_trait ? `<div class="hidden-trait">${data.hidden_trait}</div>` : ''}
-
-                <button class="btn btn-secondary" onclick="downloadCard()">下载共鸣卡片</button>
-                <button class="btn btn-secondary" onclick="restartQuiz()">重新测定</button>
             `;
 
             window.resultData = data;
@@ -862,11 +878,11 @@
 
         function restartQuiz() {
             avatarFile = null;
-            avatarBase64 = null;
             nickname = '';
             baseScoreData = null;
             userAnswers = [];
-            currentPage = 0;
+            currentQuestionIndex = 0;
+            QUESTIONS = [];
 
             document.getElementById('avatarPreview').innerHTML = '<span class="placeholder">+</span>';
             document.getElementById('avatarInput').value = '';
